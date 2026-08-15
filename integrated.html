@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - AI Workflow Automation Platform</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <style>
+        /* ==========================================================
+           PROFESSIONAL MOBILE-FIRST RESPONSIVE NAVBAR CSS
+           ========================================================== */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #070B14;
+            color: #FFFFFF;
+        }
+        /* Mobile Dropdown Menu Drawer Fix */
+        .nav-center-menu-box.mobile-active {
+            display: flex !important;
+        }
+
+        .header-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(8, 12, 22, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+            z-index: 1000;
+        }
+
+        .navbar {
+            position: relative;
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 48px;
+        }
+
+        /* Left Brand / Logo Area */
+        .nav-left-area {
+            display: flex;
+            align-items: center;
+            z-index: 1002;
+        }
+
+        .stackly-brand-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            background: transparent !important;
+            margin-top: -2px;
+        }
+
+        .stackly-logo-img {
+            width: 110px;
+            height: auto;
+            display: block;
+            mix-blend-mode: screen;
+        }
+
+        /* Right Actions Area (Login + Hamburger Menu Toggle) */
+        .nav-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1002;
+        }
+
+        .login-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+            color: #070B14;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .login-action-btn i {
+            font-size: 0.7rem;
+        }
+
+        /* Professional 3-Lines Hamburger Toggle Button */
+        .mobile-menu-hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1003;
+        }
+
+        .mobile-menu-hamburger span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background: #00F0FF;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hamburger to X Animation State */
+        .mobile-menu-hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+
+        .mobile-menu-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        /* Mobile Dropdown Menu Drawer (Fixed high z-index and explicit flex activation) */
+        .nav-center-menu-box {
+            display: none !important;
+            position: fixed;
+            top: 52px;
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 52px);
+            background: rgba(7, 11, 20, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 40px 24px;
+            gap: 16px;
+            list-style: none;
+            z-index: 9999;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-top: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        .nav-center-menu-box.mobile-active {
+            display: flex !important;
+        }
+
+        .nav-item-link {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #94A3B8;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item-link:hover, .nav-item-link.active {
+            color: #FFFFFF;
+            background: rgba(0, 240, 255, 0.15);
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Roaming Robot */
+        .roaming-robot-wrapper {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            width: 24px;
+            height: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20;
+            pointer-events: none;
+            transition: left 0.1s linear, transform 0.2s ease;
+            transform: scale(0.75);
+        }
+
+        .robot-antenna {
+            width: 2px;
+            height: 4px;
+            background: #00F0FF;
+            position: relative;
+        }
+
+        .antenna-ball {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 6px;
+            height: 6px;
+            background: #00F0FF;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #00F0FF;
+            animation: antennaBlink 1.2s infinite alternate;
+        }
+
+        .robot-head {
+            width: 20px;
+            height: 10px;
+            background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+            border-radius: 4px 4px 2px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 240, 255, 0.3);
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 2px;
+            width: 10px;
+            justify-content: space-between;
+        }
+
+        .eye {
+            width: 2.5px;
+            height: 2.5px;
+            background: #070B14;
+            border-radius: 50%;
+        }
+
+        .robot-body {
+            width: 16px;
+            height: 10px;
+            background: #0D1321;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-core-light {
+            width: 3.5px;
+            height: 3.5px;
+            background: #00F0FF;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #00F0FF;
+            animation: corePulse 0.8s infinite alternate;
+        }
+
+        .robot-legs {
+            display: flex;
+            gap: 5px;
+            width: 12px;
+            justify-content: space-between;
+        }
+
+        .leg {
+            width: 2.5px;
+            height: 5px;
+            background: #00F0FF;
+            border-radius: 0 0 2px 2px;
+        }
+
+        .walking .leg.left-leg {
+            animation: legStepLeft 0.3s infinite alternate;
+        }
+
+        .walking .leg.right-leg {
+            animation: legStepRight 0.3s infinite alternate;
+        }
+
+        @keyframes antennaBlink {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes corePulse {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes legStepLeft {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-2px) rotate(-15deg); }
+        }
+
+        @keyframes legStepRight {
+            0% { transform: translateY(-2px) rotate(15deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* ==========================================================
+           DESKTOP VIEW (Min-width: 993px)
+           ========================================================== */
+        @media (min-width: 993px) {
+            .navbar {
+                padding: 8px 30px;
+            }
+
+            .stackly-logo-img {
+                width: 190px;
+            }
+
+            .mobile-menu-hamburger {
+                display: none !important;
+            }
+
+
+            .nav-item-link {
+                max-width: none;
+                width: auto;
+                background: transparent;
+                border: none;
+                padding: 6px 14px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                border-radius: 30px;
+            }
+
+            .login-action-btn {
+                padding: 7px 18px;
+                font-size: 0.85rem;
+            }
+
+            .roaming-robot-wrapper {
+                top: 10px;
+                left: 70px;
+                transform: scale(1);
+            }
+        }
+        /* Replace your desktop media query block with this updated version to properly display the menu links and background on desktop */
+@media (min-width: 993px) {
+    .navbar {
+        padding: 8px 30px;
+    }
+
+    .stackly-logo-img {
+        width: 190px;
+    }
+
+    .mobile-menu-hamburger {
+        display: none !important;
+    }
+
+    .nav-center-menu-box {
+        display: flex !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        flex-direction: row !important;
+        background: rgba(13, 19, 33, 0.65) !important;
+        border: 1px solid rgba(0, 240, 255, 0.15) !important;
+        border-top: 1px solid rgba(0, 240, 255, 0.15) !important;
+        padding: 4px 12px !important;
+        border-radius: 50px !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+        gap: 4px !important;
+        overflow-y: visible !important;
+        backdrop-filter: none !important;
+    }
+
+    .nav-item-link {
+        max-width: none;
+        width: auto;
+        background: transparent;
+        border: none;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border-radius: 30px;
+    }
+
+    .login-action-btn {
+        padding: 7px 18px;
+        font-size: 0.85rem;
+    }
+
+    .roaming-robot-wrapper {
+        top: 10px;
+        left: 70px;
+        transform: scale(1);
+    }
+}
+        /* Replace your .nav-center-menu-box and .nav-center-menu-box.mobile-active with this to cover the full screen properly */
+.nav-center-menu-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(7, 11, 20, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding:80px 24px 40px;
+    gap: 16px;
+    list-style: none;
+    z-index: 999;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.nav-center-menu-box.mobile-active {
+    display: flex !important;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Professional Mobile-First Responsive Navbar -->
+    <header class="header-container">
+        <nav class="navbar" id="mainNavbar">
+            <div class="nav-left-area">
+                <a href="./index.html" class="stackly-brand-link">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="stackly-logo-img">
+                </a>
+            </div>
+
+            <!-- Continuous Roaming Robot ("Cash") -->
+            <div class="roaming-robot-wrapper" id="roamingRobot">
+                <div class="robot-antenna">
+                    <span class="antenna-ball"></span>
+                </div>
+                <div class="robot-head">
+                    <div class="robot-eyes">
+                        <span class="eye left-eye"></span>
+                        <span class="eye right-eye"></span>
+                    </div>
+                </div>
+                <div class="robot-body">
+                    <div class="robot-core-light"></div>
+                </div>
+                <div class="robot-legs">
+                    <span class="leg left-leg"></span>
+                    <span class="leg right-leg"></span>
+                </div>
+            </div>
+
+            <ul class="nav-center-menu-box" id="navCenterMenu">
+                <li><a href="./index.html" class="nav-item-link ">Home</a></li>
+                <li><a href="./about.html" class="nav-item-link">About Us</a></li>
+                <li><a href="./workflow.html" class="nav-item-link">WorkFlows</a></li>
+                <li><a href="./integrated.html" class="nav-item-link active">Integrations</a></li>
+                <li><a href="./resources.html" class="nav-item-link">Resources</a></li>
+                <li><a href="./contact.html" class="nav-item-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-right-actions">
+                <a href="./login.html" class="login-action-btn">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button class="mobile-menu-hamburger" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- JavaScript for Mobile Menu Toggle & Roaming Robot -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const robot = document.getElementById('roamingRobot');
+            const navbar = document.getElementById('mainNavbar');
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navCenterMenu = document.getElementById('navCenterMenu');
+
+            if (mobileToggle && navCenterMenu) {
+                mobileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navCenterMenu.classList.toggle('mobile-active');
+                    mobileToggle.classList.toggle('active');
+                    
+                    if (navCenterMenu.classList.contains('mobile-active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+
+                navCenterMenu.querySelectorAll('.nav-item-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navCenterMenu.classList.remove('mobile-active');
+                        mobileToggle.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    });
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!navCenterMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                        navCenterMenu.classList.remove('mobile-active');
+                        mobileToggle.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
+            let startX = 45;
+            let endX = navbar ? navbar.offsetWidth - 120 : 600;
+            let currentX = startX;
+            let direction = 1; 
+            let speed = 1.0;
+
+            window.addEventListener('resize', () => {
+                if (navbar) {
+                    endX = navbar.offsetWidth - 120;
+                }
+            });
+
+            function roamLoop() {
+                if (!robot) return;
+                
+                currentX += speed * direction;
+
+                if (currentX >= endX) {
+                    direction = -1;
+                    robot.style.transform = window.innerWidth <= 992 ? "scaleX(-0.75) scale(0.75)" : "scaleX(-1)";
+                } 
+                else if (currentX <= startX) {
+                    direction = 1;
+                    robot.style.transform = window.innerWidth <= 992 ? "scaleX(0.75) scale(0.75)" : "scaleX(1)";
+                }
+
+                robot.style.left = `${currentX}px`;
+                robot.classList.add('walking');
+
+                requestAnimationFrame(roamLoop);
+            }
+
+            requestAnimationFrame(roamLoop);
+        });
+        
+    </script>
+    <!-- 01. Integration Universe Hero Section (3D Futuristic + Space Style) -->
+<section id="integration-hero" class="iu-hero-section">
+    <div class="iu-space-bg"></div>
+    <div class="iu-glowing-particles"></div>
+
+    <div class="iu-container">
+        
+        <!-- Hero Content Header -->
+        <div class="iu-hero-content">
+           <br>
+           <br> <div class="iu-tag">
+                <i class="fa-solid fa-globe"></i> Ecosystem Universe 
+            </div>
+            
+            <h1 class="iu-title">INTEGRATION <span>UNIVERSE CORE</span></h1>
+            
+            <p class="iu-subtitle">
+                A large 3D AI core positioned centrally with dozens of app and integration icons orbiting continuously, connecting seamlessly through digital space.
+            </p>
+
+            <div class="iu-action-group">
+                <a href="./404.html" class="iu-btn-primary">
+                    <span>Explore Universe</span>
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+                <a href="./404.html" class="iu-btn-secondary">
+                    <span>View Integration Docs</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 3D Orbital Universe Visualization Matrix -->
+        <div class="iu-orbit-universe">
+            <!-- Center 3D AI Sphere Core -->
+            <div class="iu-ai-core">
+                <div class="iu-core-glow"></div>
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <!-- Orbiting App Icons -->
+            <div class="iu-orbit-ring iu-ring-1">
+                <div class="iu-orbit-icon icon-1"><i class="fa-brands fa-slack"></i></div>
+                <div class="iu-orbit-icon icon-2"><i class="fa-brands fa-github"></i></div>
+            </div>
+
+            <div class="iu-orbit-ring iu-ring-2">
+                <div class="iu-orbit-icon icon-3"><i class="fa-brands fa-google"></i></div>
+                <div class="iu-orbit-icon icon-4"><i class="fa-brands fa-jira"></i></div>
+                <div class="iu-orbit-icon icon-5"><i class="fa-brands fa-figma"></i></div>
+            </div>
+
+            <div class="iu-orbit-ring iu-ring-3">
+                <div class="iu-orbit-icon icon-6"><i class="fa-brands fa-stripe"></i></div>
+                <div class="iu-orbit-icon icon-7"><i class="fa-brands fa-salesforce"></i></div>
+                <div class="iu-orbit-icon icon-8"><i class="fa-brands fa-discord"></i></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       01. INTEGRATION UNIVERSE HERO STYLING
+       ========================================== */
+    .iu-hero-section {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        padding: 70px 20px 100px;
+        background: #070A14;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .iu-space-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.12) 0%, rgba(0, 240, 255, 0.05) 50%, #070A14 85%);
+        pointer-events: none;
+    }
+
+    .iu-glowing-particles {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(rgba(0,240,255,0.5) 1px, transparent 1px);
+        background-size: 80px 80px;
+        background-position: 0 0, 40px 40px;
+        opacity: 0.15;
+        pointer-events: none;
+    }
+
+    .iu-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .iu-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .iu-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 25px;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+    }
+
+    .iu-title {
+        font-size: 4rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+    }
+
+    .iu-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.4));
+    }
+
+    .iu-subtitle {
+        font-size: 1.15rem;
+        color: #94A3B8;
+        line-height: 1.7;
+        margin-bottom: 40px;
+    }
+
+    .iu-action-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .iu-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        color: #070A14;
+        padding: 16px 32px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+    }
+
+    .iu-btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 40px rgba(0, 240, 255, 0.5), 0 0 20px rgba(138, 43, 226, 0.4);
+    }
+
+    .iu-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(13, 19, 35, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #FFFFFF;
+        padding: 16px 32px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .iu-btn-secondary:hover {
+        border-color: rgba(0, 240, 255, 0.8);
+        background: rgba(0, 240, 255, 0.05);
+        transform: translateY(-4px);
+    }
+
+    /* 3D Orbit Universe Visualizer */
+    .iu-orbit-universe {
+        position: relative;
+        width: 100%;
+        height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .iu-ai-core {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #070A14;
+        font-size: 2.5rem;
+        box-shadow: 0 0 50px rgba(0, 240, 255, 0.6), 0 0 100px rgba(138, 43, 226, 0.4);
+        z-index: 5;
+        animation: corePulse 3s infinite ease-in-out;
+    }
+
+    .iu-core-glow {
+        position: absolute;
+        inset: -15px;
+        border: 2px dashed rgba(0, 240, 255, 0.4);
+        border-radius: 50%;
+        animation: spinReverse 15s linear infinite;
+    }
+
+    /* Orbit Rings & Icons Animation Setup */
+    .iu-orbit-ring {
+        position: absolute;
+        border: 1px solid rgba(0, 240, 255, 0.15);
+        border-radius: 50%;
+    }
+
+    .iu-ring-1 {
+        width: 220px;
+        height: 220px;
+        animation: spinRing 12s linear infinite;
+    }
+
+    .iu-ring-2 {
+        width: 350px;
+        height: 350px;
+        animation: spinRing 20s linear infinite reverse;
+    }
+
+    .iu-ring-3 {
+        width: 460px;
+        height: 460px;
+        animation: spinRing 28s linear infinite;
+    }
+
+    .iu-orbit-icon {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        background: rgba(13, 19, 35, 0.9);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.2rem;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Ring 1 Icon Positions */
+    .iu-ring-1 .icon-1 { top: -24px; left: calc(50% - 24px); }
+    .iu-ring-1 .icon-2 { bottom: -24px; left: calc(50% - 24px); }
+
+    /* Ring 2 Icon Positions */
+    .iu-ring-2 .icon-3 { top: 30px; left: 30px; }
+    .iu-ring-2 .icon-4 { bottom: 30px; right: 30px; }
+    .iu-ring-2 .icon-5 { top: 50%; right: -24px; transform: translateY(-50%); }
+
+    /* Ring 3 Icon Positions */
+    .iu-ring-3 .icon-6 { top: 60px; right: 80px; }
+    .iu-ring-3 .icon-7 { bottom: 60px; left: 80px; }
+    .iu-ring-3 .icon-8 { top: 50%; left: -24px; transform: translateY(-50%); }
+
+    @keyframes spinRing {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    @keyframes corePulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 50px rgba(0, 240, 255, 0.6), 0 0 100px rgba(138, 43, 226, 0.4); }
+        50% { transform: scale(1.05); box-shadow: 0 0 70px rgba(0, 240, 255, 0.8), 0 0 120px rgba(138, 43, 226, 0.6); }
+    }
+
+    @media (max-width: 1024px) {
+        .iu-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .iu-hero-content {
+            align-items: center;
+        }
+        .iu-title {
+            font-size: 3rem;
+        }
+        .iu-orbit-universe {
+            height: 400px;
+        }
+    }
+</style>
+<!-- 02. Connect Everything Section (Split-Screen + Interactive Style) -->
+<section id="connect-everything" class="ce-section">
+    <div class="ce-bg-glow"></div>
+
+    <div class="ce-container">
+        
+        <!-- Section Header -->
+        <div class="ce-header">
+            <div class="ce-tag">
+                <i class="fa-solid fa-plug"></i> Ecosystem Integration 
+            </div>
+            <h2 class="ce-title">CONNECT <span>EVERYTHING</span></h2>
+            <p class="ce-subtitle">
+                App icons fly from the left split-screen matrix and automatically connect to your central AI automation platform on the right.
+            </p>
+        </div>
+
+        <!-- Split-Screen Interactive Layout -->
+        <div class="ce-split-grid">
+            
+            <!-- Left Side: Flying App Icons Matrix -->
+            <div class="ce-side-box ce-apps-side">
+                <div class="ce-side-label"><i class="fa-solid fa-layer-group"></i> Source Integrations</div>
+                
+                <div class="ce-app-floating-grid">
+                    <div class="ce-app-badge"><i class="fa-solid fa-comments"></i> Slack CRM</div>
+                    <div class="ce-app-badge"><i class="fa-solid fa-envelope">Gmail API</i></div>
+                    <div class="ce-app-badge"><i class="fa-solid fa-calendar-days"></i> Google Calendar</div>
+                    <div class="ce-app-badge"><i class="fa-solid fa-database"></i> PostgreSQL</div>
+                    <div class="ce-app-badge"><i class="fa-solid fa-credit-card"></i> Stripe Pay</div>
+                    <div class="ce-app-badge"><i class="fa-solid fa-bolt"></i> Notion Sync</div>
+                </div>
+            </div>
+
+            <!-- Central Animated Connection Vector Bridge -->
+            <div class="ce-bridge-col">
+                <div class="ce-bridge-line"></div>
+                <div class="ce-bridge-pulse"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+
+            <!-- Right Side: AI Automation Platform Core -->
+            <div class="ce-side-box ce-platform-side">
+                <div class="ce-side-label"><i class="fa-solid fa-brain"></i> AI Automation Core</div>
+                
+                <div class="ce-platform-hub-card">
+                    <div class="ce-platform-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Central Orchestration Node</h3>
+                    <p>Real-time bidirectional synchronization managing all linked productivity apps, databases, and payment webhooks autonomously.</p>
+                    <div class="ce-status-badge">
+                        <span class="ce-dot"></span> All Systems Linked
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       02. CONNECT EVERYTHING STYLING
+       ========================================== */
+    .ce-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #070A14;
+        overflow: hidden;
+    }
+
+    .ce-bg-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(140px);
+        pointer-events: none;
+    }
+
+    .ce-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .ce-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 70px;
+    }
+
+    .ce-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .ce-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .ce-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ce-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Split Screen Layout */
+    .ce-split-grid {
+        display: grid;
+        grid-template-columns: 1fr 80px 1fr;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .ce-side-box {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 28px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .ce-side-label {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #00F0FF;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Left Side Apps Grid */
+    .ce-app-floating-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .ce-app-badge {
+        background: rgba(7, 10, 20, 0.8);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        padding: 14px 18px;
+        border-radius: 16px;
+        color: #FFFFFF;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+        animation: floatApp 4s infinite ease-in-out;
+    }
+
+    .ce-app-badge:nth-child(even) {
+        animation-delay: 2s;
+    }
+
+    .ce-app-badge:hover {
+        border-color: rgba(0, 240, 255, 0.7);
+        transform: translateY(-4px);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+
+    .ce-app-badge i {
+        color: #00F0FF;
+        font-size: 1.1rem;
+    }
+
+    @keyframes floatApp {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+
+    /* Center Bridge */
+    .ce-bridge-col {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ce-bridge-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(0,240,255,0.2), #00F0FF, rgba(138,43,226,0.2));
+    }
+
+    .ce-bridge-pulse {
+        width: 45px;
+        height: 45px;
+        background: rgba(13, 19, 35, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.5);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        z-index: 3;
+        animation: bridgePulse 2s infinite;
+    }
+
+    @keyframes bridgePulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+        50% { transform: scale(1.15); box-shadow: 0 0 30px rgba(0, 240, 255, 0.8); }
+    }
+
+    /* Right Side Platform Core */
+    .ce-platform-hub-card {
+        background: rgba(7, 10, 20, 0.85);
+        border: 1px solid rgba(0, 240, 255, 0.35);
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ce-platform-icon {
+        width: 55px;
+        height: 55px;
+        background: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .ce-platform-hub-card h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+    }
+
+    .ce-platform-hub-card p {
+        font-size: 0.92rem;
+        color: #94A3B8;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .ce-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #00F0FF;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 20px;
+    }
+
+    .ce-dot {
+        width: 8px;
+        height: 8px;
+        background: #00F0FF;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #00F0FF;
+        animation: dotPulse 1.5s infinite;
+    }
+
+    @keyframes dotPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+
+    @media (max-width: 1024px) {
+        .ce-split-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .ce-bridge-col {
+            height: 40px;
+            transform: rotate(90deg);
+        }
+        .ce-title {
+            font-size: 2.8rem;
+        }
+    }
+</style>
+<!-- 03. Integration Categories Section (Asymmetric Bento Grid Style) -->
+<section id="integration-categories" class="ic-section">
+    <div class="ic-bg-glow"></div>
+
+    <div class="ic-container">
+        
+        <!-- Section Header -->
+        <div class="ic-header">
+            <div class="ic-tag">
+                <i class="fa-solid fa-shapes"></i> Ecosystem Matrix 
+            </div>
+            <h2 class="ic-title">INTEGRATION <span>CATEGORIES</span></h2>
+            <p class="ic-subtitle">
+                Explore our asymmetric bento grid layout featuring specialized modules for CRM, Marketing, Finance, Databases, and AI Tools.
+            </p>
+        </div>
+
+        <!-- Asymmetric Bento Grid -->
+        <div class="ic-bento-grid">
+            
+            <!-- Card 1: CRM (Large Span) -->
+            <div class="ic-bento-card ic-span-2">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame">
+                        <img src="c.webp" alt="CRM Dashboard Visual" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-users-gear"></i></div>
+                    <h3>CRM Ecosystem</h3>
+                    <p>Sync customer pipelines, leads, and relationship records across Salesforce, HubSpot, and custom endpoints instantly.</p>
+                </div>
+                <div class="ic-card-footer">
+                    <span class="ic-badge">42+ Connectors</span>
+                    
+                </div>
+            </div>
+
+            <!-- Card 2: Marketing -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./d.webp" alt="Marketing Analytics" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3>Marketing</h3>
+                    <p>Automate campaigns & tracking.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Active</span></div>
+            </div>
+
+            <!-- Card 3: Communication -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./e.webp" alt="Communication Stream" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Communication</h3>
+                    <p>Slack, Discord & Teams sync.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Real-time</span></div>
+            </div>
+
+            <!-- Card 4: Finance -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./f.webp" alt="Finance Security" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-vault"></i></div>
+                    <h3>Finance</h3>
+                    <p>Stripe & invoicing webhooks.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Secure</span></div>
+            </div>
+
+            <!-- Card 5: Productivity -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./g.webp" alt="Productivity Workspace" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>Productivity</h3>
+                    <p>Connect Notion, Jira, and workspace clusters.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">High Performance</span></div>
+            </div>
+
+            <!-- Card 6: Databases -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./h.webp" alt="Database Clusters" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-database"></i></div>
+                    <h3>Databases</h3>
+                    <p>PostgreSQL, Redis & MySQL streams.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Synced</span></div>
+            </div>
+
+            <!-- Card 7: E-commerce -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./i.webp" alt="Ecommerce Orders" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h3>E-commerce</h3>
+                    <p>Shopify & WooCommerce connectors.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Live Orders</span></div>
+            </div>
+
+            <!-- Card 8: AI Tools -->
+            <div class="ic-bento-card">
+                <div class="ic-card-glow"></div>
+                <div class="ic-card-content">
+                    <div class="ic-visual-frame ic-small-frame">
+                        <img src="./j.webp" alt="AI Neural Model" class="ic-card-img">
+                    </div>
+                    <div class="ic-icon-box"><i class="fa-solid fa-brain"></i></div>
+                    <h3>AI Tools</h3>
+                    <p>Neural model embeddings & LLMs.</p>
+                </div>
+                <div class="ic-card-footer"><span class="ic-badge">Autonomous</span></div>
+            </div>
+
+            <!-- Card 9: Long Walks -->
+           
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       03. INTEGRATION CATEGORIES BENTO GRID
+       ========================================== */
+    .ic-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #070A14;
+        overflow: hidden;
+    }
+
+    .ic-bg-glow {
+        position: absolute;
+        top: 30%;
+        left: 20%;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.07) 0%, rgba(138, 43, 226, 0.05) 50%, transparent 80%);
+        filter: blur(150px);
+        pointer-events: none;
+    }
+
+    .ic-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .ic-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 70px;
+    }
+
+    .ic-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .ic-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .ic-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ic-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Bento Grid Matrix */
+    .ic-bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .ic-bento-card {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 28px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 380px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .ic-span-2 {
+        grid-column: span 2;
+    }
+
+    .ic-bento-card:hover {
+        transform: translateY(-8px) rotate(0.5deg);
+        border-color: rgba(0, 240, 255, 0.6);
+        box-shadow: 0 30px 60px rgba(0, 240, 255, 0.18), 0 0 30px rgba(138, 43, 226, 0.15);
+    }
+
+    .ic-visual-frame {
+        width: 100%;
+        height: 170px;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        position: relative;
+    }
+
+    .ic-small-frame {
+        height: 130px;
+    }
+
+    .ic-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        opacity: 0.85;
+    }
+
+    .ic-bento-card:hover .ic-card-img {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+    .ic-card-glow {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    .ic-bento-card:hover .ic-card-glow {
+        opacity: 1;
+    }
+
+    .ic-icon-box {
+        width: 45px;
+        height: 45px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .ic-bento-card:hover .ic-icon-box {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        color: #070A14;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    }
+
+    .ic-card-content h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 8px;
+    }
+
+    .ic-card-content p {
+        font-size: 0.9rem;
+        color: #94A3B8;
+        line-height: 1.5;
+    }
+
+    .ic-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ic-badge {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #00F0FF;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        padding: 5px 12px;
+        border-radius: 12px;
+    }
+
+    @media (max-width: 1024px) {
+        .ic-bento-grid {
+            grid-template-columns: 1fr;
+        }
+        .ic-span-2 {
+            grid-column: span 1;
+        }
+        .ic-title {
+            font-size: 2.8rem;
+        }
+    }
+</style>
+<!-- 04. 3D Integration Globe Section (Enhanced with Mohra Rotating Circles & Floating Telemetry) -->
+<section id="integration-globe" class="ig-section">
+    <div class="ig-space-bg"></div>
+    <div class="ig-glowing-particles"></div>
+
+    <div class="ig-container">
+        
+        <!-- Section Header -->
+        <div class="ig-header">
+            <div class="ig-tag">
+                <i class="fa-solid fa-earth-americas"></i> Global Telemetry
+            </div>
+            <h2 class="ig-title">3D INTEGRATION <span>GLOBE</span></h2>
+            <p class="ig-subtitle">
+                A rotating 3D earth network energized with Mohra kinetic rings and side floating telemetry streams because static is boring!
+            </p>
+        </div>
+
+        <!-- 3D Global Network Stage -->
+        <div class="ig-globe-stage">
+
+            <!-- Side Floating Narrative Box (Left) -->
+            <div class="ig-side-panel ig-panel-left">
+                <div class="ig-panel-badge"><i class="fa-solid fa-bolt"></i> Kinetic Energy</div>
+                <h4>Mohra Dynamics</h4>
+                <p>Multi-layered geometric orbital rings rotating in counter-phases to inject life and motion into the matrix.</p>
+                <div class="ig-mini-stat">
+                    <span>Rotation Phase</span>
+                    <strong>Synchronized</strong>
+                </div>
+            </div>
+
+            <!-- Central Rotating 3D Earth Core with Mohra Rings -->
+            <div class="ig-globe-core-wrapper">
+                <!-- Mohra Kinetic Rings -->
+                <div class="mohra-ring mohra-ring-1"></div>
+                <div class="mohra-ring mohra-ring-2"></div>
+                <div class="mohra-ring mohra-ring-3"></div>
+
+                <div class="ig-globe-sphere">
+                    <div class="ig-globe-grid-overlay"></div>
+                    <div class="ig-globe-glow"></div>
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+
+            <!-- Side Floating Narrative Box (Right) -->
+            <div class="ig-side-panel ig-panel-right">
+                <div class="ig-panel-badge"><i class="fa-solid fa-wave-square"></i> Live Feed</div>
+                <h4>Telemetry Stream</h4>
+                <p>Continuous data packets shifting dynamically across global server nodes with zero downtime.</p>
+                <div class="ig-mini-stat">
+                    <span>Packet Loss</span>
+                    <strong>0.00%</strong>
+                </div>
+            </div>
+
+            <!-- Orbiting App Nodes -->
+            <div class="ig-node-orbit node-orbit-1">
+                <div class="ig-app-node"><i class="fa-brands fa-aws"></i></div>
+            </div>
+            <div class="ig-node-orbit node-orbit-2">
+                <div class="ig-app-node"><i class="fa-brands fa-docker"></i></div>
+            </div>
+
+            <!-- Floating Telemetry Stream Badges -->
+            <div class="ig-telemetry-badge badge-top-left">
+                <i class="fa-solid fa-satellite-dish"></i> Stream: 12.4 GB/s
+            </div>
+            <div class="ig-telemetry-badge badge-bottom-right">
+                <i class="fa-solid fa-circle-nodes"></i> Global Latency: 14ms
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       04. 3D INTEGRATION GLOBE & MOHRA RINGS
+       ========================================== */
+    .ig-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #070A14;
+        overflow: hidden;
+    }
+
+    .ig-space-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.05) 60%, #070A14 90%);
+        pointer-events: none;
+    }
+
+    .ig-glowing-particles {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(0,240,255,0.4) 1px, transparent 1px);
+        background-size: 60px 60px;
+        opacity: 0.15;
+        pointer-events: none;
+    }
+
+    .ig-container {
+        max-width: 1350px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .ig-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .ig-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .ig-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .ig-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ig-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Globe Stage & Side Panels */
+    .ig-globe-stage {
+        position: relative;
+        width: 100%;
+        height: 560px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Side Floating Narrative Boxes */
+    .ig-side-panel {
+        position: absolute;
+        width: 280px;
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        z-index: 5;
+        animation: panelFloat 6s ease-in-out infinite;
+    }
+
+    .ig-panel-left { left: 40px; top: 50px; animation-delay: 0s; }
+    .ig-panel-right { right: 40px; bottom: 50px; animation-delay: 3s; }
+
+    @keyframes panelFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .ig-panel-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #00F0FF;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        padding: 4px 10px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    .ig-side-panel h4 {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 8px;
+    }
+
+    .ig-side-panel p {
+        font-size: 0.88rem;
+        color: #94A3B8;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .ig-mini-stat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.82rem;
+    }
+
+    .ig-mini-stat span {
+        color: #64748B;
+    }
+
+    .ig-mini-stat strong {
+        color: #00F0FF;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    /* Central Globe Core Wrapper */
+    .ig-globe-core-wrapper {
+        position: relative;
+        width: 280px;
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Mohra Rotating Circles / Kinetic Rings */
+    .mohra-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px dashed rgba(0, 240, 255, 0.35);
+        pointer-events: none;
+    }
+
+    .mohra-ring-1 {
+        width: 280px;
+        height: 280px;
+        border-color: rgba(0, 240, 255, 0.4);
+        border-top-color: #00F0FF;
+        border-bottom-color: #8A2BE2;
+        animation: mohraSpinCw 12s linear infinite;
+    }
+
+    .mohra-ring-2 {
+        width: 330px;
+        height: 330px;
+        border-color: rgba(138, 43, 226, 0.35);
+        border-left-color: #8A2BE2;
+        border-right-color: #00F0FF;
+        animation: mohraSpinCcw 18s linear infinite;
+    }
+
+    .mohra-ring-3 {
+        width: 380px;
+        height: 380px;
+        border: 1px dotted rgba(0, 240, 255, 0.25);
+        animation: mohraSpinCw 25s linear infinite;
+    }
+
+    @keyframes mohraSpinCw {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes mohraSpinCcw {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(-360deg); }
+    }
+
+    /* Globe Sphere */
+    .ig-globe-sphere {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle at 30% 30%, #00F0FF, #8A2BE2 70%, #070A14);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #070A14;
+        font-size: 4.5rem;
+        box-shadow: 0 0 60px rgba(0, 240, 255, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.6);
+        animation: globeFloat 4s ease-in-out infinite;
+    }
+
+    .ig-globe-grid-overlay {
+        position: absolute;
+        inset: 0;
+        border: 2px dashed rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        animation: spinGlobeGrid 15s linear infinite;
+    }
+
+    .ig-globe-glow {
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.2) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    @keyframes globeFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @keyframes spinGlobeGrid {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Orbiting App Nodes */
+    .ig-node-orbit {
+        position: absolute;
+        border: 1px dashed rgba(0, 240, 255, 0.15);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .node-orbit-1 { width: 440px; height: 440px; animation: orbitSpin 14s linear infinite; }
+    .node-orbit-2 { width: 500px; height: 500px; animation: orbitSpin 22s linear infinite reverse; }
+
+    .ig-app-node {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        background: rgba(13, 19, 35, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.1rem;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        top: -22px;
+        left: calc(50% - 22px);
+    }
+
+    @keyframes orbitSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Telemetry Badges */
+    .ig-telemetry-badge {
+        position: absolute;
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 10px 18px;
+        border-radius: 30px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: #00F0FF;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge-top-left { top: 20px; left: 340px; }
+    .badge-bottom-right { bottom: 20px; right: 340px; }
+
+    @media (max-width: 1200px) {
+        .ig-side-panel { display: none; }
+        .badge-top-left { left: 40px; }
+        .badge-bottom-right { right: 40px; }
+    }
+
+    @media (max-width: 1024px) {
+        .ig-title { font-size: 2.8rem; }
+        .ig-globe-stage { height: 450px; }
+    }
+</style>
+<!-- 07. Enterprise Security & Compliance Section -->
+<section id="enterprise-security" class="es-section">
+    <div class="es-bg-glow"></div>
+
+    <div class="es-container">
+        
+        <!-- Section Header -->
+        <div class="es-header">
+            <div class="es-tag">
+                <i class="fa-solid fa-shield-halved"></i> Trust Layer 
+            </div>
+            <h2 class="es-title">ENTERPRISE <span>SECURITY</span></h2>
+            <p class="es-subtitle">
+                Bank-grade encryption, end-to-end telemetry auditing, and compliance standards built natively into every connector.
+            </p>
+        </div>
+
+        <!-- Security Grid -->
+        <div class="es-grid">
+            
+            <!-- Security Feature 1 -->
+            <div class="es-card">
+                <div class="es-icon-box"><i class="fa-solid fa-lock"></i></div>
+                <h3>SOC2 & GDPR Ready</h3>
+                <p>Fully compliant data handling pipelines configured for global regulatory standards.</p>
+            </div>
+
+            <!-- Security Feature 2 -->
+            <div class="es-card">
+                <div class="es-icon-box"><i class="fa-solid fa-key"></i></div>
+                <h3>OAuth 2.0 & mTLS</h3>
+                <p>Zero-trust handshake protocols securing all inter-service communication channels.</p>
+            </div>
+
+            <!-- Security Feature 3 -->
+            <div class="es-card">
+                <div class="es-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
+                <h3>Immutable Audit Logs</h3>
+                <p>Cryptographically hashed logs tracking every transaction and user action in real time.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       07. ENTERPRISE SECURITY STYLING
+       ========================================== */
+    .es-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #04060C;
+        overflow: hidden;
+    }
+
+    .es-bg-glow {
+        position: absolute;
+        bottom: 10%;
+        right: 15%E;
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(138, 43, 226, 0.08) 0%, rgba(0, 240, 255, 0.04) 60%, transparent 80%);
+        filter: blur(140px);
+        pointer-events: none;
+    }
+
+    .es-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .es-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .es-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .es-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .es-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .es-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    .es-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .es-card {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 24px;
+        padding: 35px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .es-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 240, 255, 0.6);
+        box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15);
+    }
+
+    .es-icon-box {
+        width: 55px;
+        height: 55px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .es-card:hover .es-icon-box {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        color: #070A14;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    }
+
+    .es-card h3 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 12px;
+    }
+
+    .es-card p {
+        font-size: 0.95rem;
+        color: #94A3B8;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+        .es-grid { grid-template-columns: 1fr; }
+        .es-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- 07. AI Data Bridge Section -->
+<section id="ai-data-bridge" class="adb-section">
+    <div class="adb-container">
+        
+        <!-- Section Header -->
+        <div class="adb-header">
+            <div class="adb-tag">
+                <i class="fa-solid fa-bridge"></i> Data Pipeline 
+            </div>
+            <h2 class="adb-title">AI DATA <span>BRIDGE</span></h2>
+            <p class="adb-subtitle">
+                Connecting multiple external data sources through a central AI core and automated processing nodes straight into your business applications.
+            </p>
+        </div>
+
+        <!-- Isometric-style Flow Bridge Layout -->
+        <div class="adb-bridge-grid">
+            
+            <!-- Sources Column -->
+            <div class="adb-node-col">
+                <div class="adb-col-title"><i class="fa-solid fa-database"></i> Data Sources</div>
+                <div class="adb-node-card">
+                    <i class="fa-solid fa-server"></i>
+                    <div>
+                        <h4>Databases & APIs</h4>
+                        <p>SQL, NoSQL & REST endpoints</p>
+                    </div>
+                </div>
+                <div class="adb-node-card">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <div>
+                        <h4>Cloud Storage</h4>
+                        <p>S3, buckets & data lakes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow Arrow 1 -->
+            <div class="adb-flow-connector">
+                <div class="adb-particle"></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <!-- AI Engine Core Column -->
+            <div class="adb-node-col center-core">
+                <div class="adb-col-title"><i class="fa-solid fa-brain"></i> AI Engine Core</div>
+                <div class="adb-node-card core-card">
+                    <div class="adb-core-glow"></div>
+                    <i class="fa-solid fa-microchip"></i>
+                    <div>
+                        <h4>Neural Processing</h4>
+                        <p>Real-time embedding, transformation & intelligent routing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow Arrow 2 -->
+            <div class="adb-flow-connector">
+                <div class="adb-particle"></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <!-- Business Apps Column -->
+            <div class="adb-node-col">
+                <div class="adb-col-title"><i class="fa-solid fa-window-maximize"></i> Business Apps</div>
+                <div class="adb-node-card">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <div>
+                        <h4>Analytics & Dashboards</h4>
+                        <p>Live metrics & reporting</p>
+                    </div>
+                </div>
+                <div class="adb-node-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <div>
+                        <h4>Automated Workflows</h4>
+                        <p>Triggers & instant sync</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- 08. Integration in Action Section -->
+<section id="integration-action" class="ia-section">
+    <div class="ia-container">
+        
+        <!-- Section Header -->
+        <div class="ia-header">
+            <div class="ia-tag">
+                <i class="fa-solid fa-film"></i> Cinematic Workflow 
+            </div>
+            <h2 class="ia-title">INTEGRATION <span>IN ACTION</span></h2>
+            <p class="ia-subtitle">
+                Witness a complete end-to-end real-world automation sequence triggered dynamically across your toolchain.
+            </p>
+        </div>
+
+        <!-- Cinematic Storytelling Pipeline Timeline -->
+        <div class="ia-timeline">
+            
+            <!-- Step 1: Gmail -->
+            <div class="ia-step-card" style="--accent-color: #EA4335;">
+                <div class="ia-step-badge">01</div>
+                <div class="ia-step-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="ia-step-content">
+                    <h3>Gmail Trigger</h3>
+                    <p>Incoming client inquiry email received with customer requirements payload.</p>
+                </div>
+                <div class="ia-connector-line"></div>
+            </div>
+
+            <!-- Step 2: AI -->
+            <div class="ia-step-card" style="--accent-color: #00F0FF;">
+                <div class="ia-step-badge">02</div>
+                <div class="ia-step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="ia-step-content">
+                    <h3>AI Processing</h3>
+                    <p>LLM parses sentiment, extracts line items, and formats structured data objects.</p>
+                </div>
+                <div class="ia-connector-line"></div>
+            </div>
+
+            <!-- Step 3: CRM -->
+            <div class="ia-step-card" style="--accent-color: #FF9900;">
+                <div class="ia-step-badge">03</div>
+                <div class="ia-step-icon"><i class="fa-solid fa-address-book"></i></div>
+                <div class="ia-step-content">
+                    <h3>CRM Sync</h3>
+                    <p>Lead profile automatically created, tagged, and scored in customer pipeline.</p>
+                </div>
+                <div class="ia-connector-line"></div>
+            </div>
+
+            <!-- Step 4: Slack -->
+            <div class="ia-step-card" style="--accent-color: #4A154B;">
+                <div class="ia-step-badge">04</div>
+                <div class="ia-step-icon"><i class="fa-brands fa-slack"></i></div>
+                <div class="ia-step-content">
+                    <h3>Slack Alert</h3>
+                    <p>Instant rich notification dispatched to the sales team channel with quick actions.</p>
+                </div>
+                <div class="ia-connector-line"></div>
+            </div>
+
+            <!-- Step 5: Analytics -->
+            <div class="ia-step-card" style="--accent-color: #10B981;">
+                <div class="ia-step-badge">05</div>
+                <div class="ia-step-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="ia-step-content">
+                    <h3>Analytics Update</h3>
+                    <p>Conversion metrics, pipeline value, and telemetry counters updated instantly.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       07. AI DATA BRIDGE STYLING
+       ========================================== */
+    .adb-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+    }
+
+    .adb-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .adb-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .adb-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .adb-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .adb-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .adb-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    .adb-bridge-grid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .adb-node-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .adb-col-title {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.85rem;
+        color: #00F0FF;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+
+    .adb-node-card {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .adb-node-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 240, 255, 0.5);
+        box-shadow: 0 15px 40px rgba(0, 240, 255, 0.15);
+    }
+
+    .adb-node-card i {
+        font-size: 1.8rem;
+        color: #00F0FF;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .adb-node-card h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 5px;
+    }
+
+    .adb-node-card p {
+        font-size: 0.85rem;
+        color: #94A3B8;
+    }
+
+    .center-core {
+        flex: 1.1;
+    }
+
+    .core-card {
+        background: linear-gradient(135deg, rgba(13, 19, 35, 0.95), rgba(30, 15, 50, 0.95));
+        border: 2px solid rgba(0, 240, 255, 0.5);
+        position: relative;
+        overflow: hidden;
+        padding: 35px 24px;
+    }
+
+    .adb-core-glow {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .core-card i {
+        color: #8A2BE2;
+        background: rgba(138, 43, 226, 0.12);
+        border-color: rgba(138, 43, 226, 0.4);
+        font-size: 2.2rem;
+    }
+
+    .core-card h4 {
+        font-size: 1.3rem;
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .adb-flow-connector {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        position: relative;
+        width: 40px;
+    }
+
+    .adb-particle {
+        width: 8px;
+        height: 8px;
+        background: #00F0FF;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #00F0FF;
+        animation: flowParticle 2s infinite linear;
+    }
+
+    @keyframes flowParticle {
+        0% { transform: translateY(-30px); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(30px); opacity: 0; }
+    }
+
+
+    /* ==========================================
+       08. INTEGRATION IN ACTION STYLING
+       ========================================== */
+    .ia-section {
+        position: relative;
+        width: 100%;
+        padding: 140px 20px;
+        background: #05070E;
+        overflow: hidden;
+    }
+
+    .ia-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .ia-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 70px;
+    }
+
+    .ia-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .ia-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .ia-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ia-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    .ia-timeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+        position: relative;
+    }
+
+    .ia-step-card {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 20px;
+        padding: 25px 20px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 260px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .ia-step-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent-color);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .ia-step-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent-color);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 4px 8px;
+        border-radius: 6px;
+    }
+
+    .ia-step-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-color);
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .ia-step-content h3 {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+    }
+
+    .ia-step-content p {
+        font-size: 0.85rem;
+        color: #94A3B8;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 1024px) {
+        .adb-bridge-grid { flex-direction: column; }
+        .adb-flow-connector { transform: rotate(90deg); margin: 10px 0; }
+        .ia-timeline { grid-template-columns: 1fr; }
+        .adb-title, .ia-title { font-size: 2.5rem; }
+    }
+</style>
+<!-- 11. Newsletter & Community Follow Section -->
+<section id="community-follow" class="cf-section">
+    <div class="cf-bg-glow"></div>
+
+    <div class="cf-container">
+        
+        <div class="cf-card-box">
+            <!-- Section Header / Tag -->
+            <div class="cf-tag">
+                <i class="fa-solid fa-users-viewfinder"></i> Join The Movement
+            </div>
+            
+            <h2 class="cf-title">STAY AHEAD OF THE <span>WORKFLOW REVOLUTION</span></h2>
+            <p class="cf-subtitle">
+                Follow our channels, subscribe to the developer dispatch, and join thousands of engineers building the future of automated architecture.
+            </p>
+
+            <!-- Newsletter / Follow Form -->
+           <form class="cf-form" action="404.html" method="GET">
+    <div class="cf-input-group">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" placeholder="Enter your developer email..." required class="cf-input">
+    </div>
+    <button type="submit" class="cf-submit-btn">
+        <span>Follow & Subscribe</span> <i class="fa-solid fa-paper-plane"></i>
+    </button>
+</form>
+
+            <!-- Quick Follow Badges / Social buttons -->
+            <div class="cf-follow-actions">
+                <a href="./404.html" class="cf-social-btn">
+                    <i class="fa-brands fa-x-twitter"></i> <span>Follow on X</span>
+                </a>
+                <a href="./404.html" class="cf-social-btn">
+                    <i class="fa-brands fa-github"></i> <span>Star on GitHub</span>
+                </a>
+                <a href="./404.html" class="cf-social-btn">
+                    <i class="fa-brands fa-discord"></i> <span>Join Discord</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       11. COMMUNITY FOLLOW & NEWSLETTER STYLING
+       ========================================== */
+    .cf-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+    }
+
+    .cf-bg-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, rgba(138, 43, 226, 0.08) 60%, transparent 80%);
+        filter: blur(150px);
+        pointer-events: none;
+    }
+
+    .cf-container {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cf-card-box {
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 32px;
+        padding: 60px 40px;
+        text-align: center;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 240, 255, 0.12);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cf-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .cf-title {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .cf-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .cf-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+        max-width: 700px;
+        margin: 0 auto 40px;
+    }
+
+    .cf-form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        max-width: 650px;
+        margin: 0 auto 35px;
+        flex-wrap: wrap;
+    }
+
+    .cf-input-group {
+        flex: 1;
+        min-width: 280px;
+        position: relative;
+        background: rgba(7, 10, 20, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.35);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        padding: 4px 20px;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .cf-input-group i {
+        color: #00F0FF;
+        font-size: 1.1rem;
+        margin-right: 12px;
+    }
+
+    .cf-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #FFFFFF;
+        font-size: 1rem;
+        padding: 12px 0;
+        font-family: inherit;
+    }
+
+    .cf-input::placeholder {
+        color: #64748B;
+    }
+
+    .cf-submit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        color: #070A14;
+        padding: 16px 30px;
+        border-radius: 16px;
+        font-weight: 800;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 15px 30px rgba(0, 240, 255, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .cf-submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(0, 240, 255, 0.5);
+    }
+
+    .cf-follow-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .cf-social-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(7, 10, 20, 0.6);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        color: #FFFFFF;
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .cf-social-btn i {
+        color: #00F0FF;
+        font-size: 1.1rem;
+    }
+
+    .cf-social-btn:hover {
+        background: rgba(0, 240, 255, 0.1);
+        border-color: #00F0FF;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 240, 255, 0.15);
+    }
+
+    @media (max-width: 768px) {
+        .cf-title { font-size: 2.3rem; }
+        .cf-card-box { padding: 40px 20px; }
+        .cf-form { flex-direction: column; }
+        .cf-input-group, .cf-submit-btn { width: 100%; }
+    }
+</style>
+
+
+
+
+<footer id="neural-footer" class="foot-section">
+    <div class="foot-mesh-bg"></div>
+    <div class="foot-container">
+        
+        <!-- Main Footer Content Grid -->
+        <div class="foot-grid">
+            
+            <!-- Column 1: Brand Info, Logo & Bio -->
+            <div class="foot-col foot-brand-col">
+                <div class="foot-logo-wrapper">
+                    <!-- Logo image rendered naturally without a background box -->
+                      <a href="./index.html" class="stackly-brand-link">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="foot-logo-img"></a>
+                    
+                </div>
+                <p class="foot-bio">
+                    Empowering global enterprise operations with autonomous synaptic mesh routing, sub-millisecond tensor pipelines, and infinite cloud scaling architecture.
+                </p>
+                <div class="foot-social-cluster">
+                    <a href="404.html" class="foot-social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="X (Twitter)"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Navigation Links -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Quick Lines</h4>
+                <ul class="foot-links">
+                    <li><a href="./index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="./about.html"><i class="fa-solid fa-angle-right"></i> About</a></li>
+                    <li><a href="./workflow.html"><i class="fa-solid fa-angle-right"></i> WorkFlows</a></li>
+                    <li><a href="./integrated.html"><i class="fa-solid fa-angle-right"></i> Integrations</a></li>
+                    <li><a href="./resources.html"><i class="fa-solid fa-angle-right"></i> Resources</a></li>
+                    <li><a href="./contact.html"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Enterprise Resources -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Resources</h4>
+                <ul class="foot-links">
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Documentation</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> API Reference</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Security Compliance</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> System Status</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Pricing Matrix</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> WorkFlow Grid</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Telemetry (Phone & Email) -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Direct Telemetry</h4>
+                <ul class="foot-contact-list">
+                    <li>
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <span>Global Support Line</span>
+                            <a href="tel:+18005550199">+91 8173667324</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                        <div>
+                            <span>Secure Transmission</span>
+                            <a href="mailto:support@stackly.io">support@stackly.io</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span>Command Hub</span>
+                            <small>Salem TamilNadu</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="foot-bottom-bar">
+            <p>&copy; 2026 Stackly Workflow. All rights reserved. Powered by Autonomous Neural Grids.</p>
+            <div class="foot-legal-links">
+                <a href="404.html">Privacy Policy</a>
+                <span>&bull;</span>
+                <a href="404.html">Terms of Service</a>
+                <span>&bull;</span>
+                <a href="404.html">Security Protocol</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<style>
+    /* ==========================================
+       PROFESSIONAL FOOTER CSS STYLING
+       ========================================== */
+    .foot-section {
+        position: relative;
+        width: 100%;
+        background: black;
+        color: #94A3B8;
+        padding: 70px 20px 30px;
+        border-top: 1px solid rgba(0, 240, 255, 0.15);
+        overflow: hidden;
+    }
+
+    .foot-mesh-bg {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(138, 43, 226, 0.02) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: 1;
+    }
+
+    .foot-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Grid Layout */
+    .foot-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+        gap: 40px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .foot-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Brand Section */
+    .foot-logo-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .foot-logo-img {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        margin-top: -50px;
+    }
+
+    .foot-logo-text {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+       
+    }
+
+    .foot-logo-text span {
+        color: #00F0FF;
+    }
+
+    .foot-bio {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #94A3B8;
+        margin-top: -50px;
+    }
+
+    .foot-social-cluster {
+        display: flex;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .foot-social-icon {
+        width: 38px;
+        height: 38px;
+        background: rgba(13, 19, 35, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .foot-social-icon:hover {
+        background: rgba(0, 240, 255, 0.15);
+        border-color: #00F0FF;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Headings */
+    .foot-heading {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 4px;
+        letter-spacing: 0.01em;
+    }
+
+    /* Navigation Links */
+    .foot-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .foot-links li a {
+        color: #94A3B8;
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .foot-links li a i {
+        font-size: 0.75rem;
+        color: #00F0FF;
+        transition: transform 0.3s ease;
+    }
+
+    .foot-links li a:hover {
+        color: #00F0FF;
+        transform: translateX(4px);
+    }
+
+    .foot-links li a:hover i {
+        transform: translateX(2px);
+    }
+
+    /* Contact List */
+    .foot-contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .foot-contact-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .foot-contact-list li i {
+        font-size: 1.1rem;
+        color: #00F0FF;
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    .foot-contact-list span {
+        display: block;
+        font-size: 0.78rem;
+        font-family: 'Courier New', Courier, monospace;
+        color: #64748B;
+        margin-bottom: 2px;
+    }
+
+    .foot-contact-list a,
+    .foot-contact-list small {
+        font-size: 0.95rem;
+        color: #CBD5E1;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .foot-contact-list a:hover {
+        color: #00F0FF;
+    }
+
+    /* Bottom Bar */
+    .foot-bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 30px;
+        font-size: 0.88rem;
+        color: #64748B;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .foot-legal-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .foot-legal-links a {
+        color: #94A3B8;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .foot-legal-links a:hover {
+        color: #00F0FF;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        .foot-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .foot-grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+        .foot-bottom-bar {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>

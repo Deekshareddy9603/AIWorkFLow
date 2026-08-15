@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - AI Workflow Automation Platform</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Three.js Library for 3D Robot Rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <style>
+        :root {
+            --primary-cyan: #00F0FF;
+            --primary-purple: #8A2BE2;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Replace './your-background-image.jpg' with your actual image path or URL */
+            background: linear-gradient(rgba(3, 7, 18, 0.75), rgba(3, 7, 18, 0.75)), url('./c.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Go Home Button */
+        .home-floating-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 30;
+            background: rgba(13, 19, 33, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .home-floating-btn:hover {
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Split Layout */
+        .portal-container {
+            position: relative;
+            width: 1100px;
+            max-width: 96%;
+            height: 720px;
+            background: rgba(13, 19, 33, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 32px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow: hidden;
+            display: flex;
+            z-index: 10;
+        }
+
+        /* Left Pane: Transparent container so the global background image shows behind the robot */
+        .artwork-pane {
+            width: 55%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            border-right: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        #canvas3d-container {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        /* Right Side: Form Pane Wrapper */
+        .form-pane-wrapper {
+            width: 45%;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: rgba(13, 19, 33, 0.95);
+            z-index: 10;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .portal-container.signup-active .form-pane-wrapper {
+            right: 55%;
+        }
+
+        .portal-container.signup-active .artwork-pane {
+            margin-left: 45%;
+        }
+
+        /* Form Header & Logo */
+        .form-brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-brand-header img.form-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .form-header {
+            margin-bottom: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Input Elements */
+        form label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            background: rgba(7, 11, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px 14px 10px 38px;
+            color: var(--text-main);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group select option {
+            background: #0d1321;
+            color: var(--text-main);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary-cyan);
+            background: rgba(7, 11, 20, 0.95);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .input-group i:not(.toggle-pass) {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-pass:hover {
+            color: var(--primary-cyan);
+        }
+
+        .form-utilities {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--primary-cyan);
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: var(--primary-cyan);
+        }
+
+        .error-feedback {
+            color: #ff4d4d;
+            font-size: 11px;
+            margin-bottom: 8px;
+            min-height: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            color: #070B14;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.25);
+            transition: all 0.3s ease;
+            margin-bottom: 14px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .social-divider {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .social-login-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(7, 11, 20, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .switch-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .switch-footer span {
+            color: var(--primary-cyan);
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .switch-footer span:hover {
+            text-decoration: underline;
+        }
+
+        .auth-view {
+            display: none;
+        }
+        .auth-view.active-view {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .portal-container {
+                flex-direction: column;
+                height: auto;
+                max-width: 95%;
+                margin-top: 60px;
+            }
+            .artwork-pane {
+                display: none;
+            }
+            .form-pane-wrapper {
+                position: relative;
+                width: 100%;
+                right: auto !important;
+                left: auto !important;
+                padding: 30px 20px;
+            }
+            .portal-container.signup-active .artwork-pane {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Go Home Button -->
+    <a href="index.html" class="home-floating-btn">
+        <i class="fa-solid fa-house"></i> Go Home
+    </a>
+
+    <!-- Main Split Portal Container -->
+    <div class="portal-container" id="portalContainer">
+
+        <!-- Left 3D Robot Panel (Background image shows through) -->
+        <div class="artwork-pane">
+            <div id="canvas3d-container"></div>
+        </div>
+
+        <!-- Right Sliding Form Panel Wrapper -->
+        <div class="form-pane-wrapper">
+            
+            <!-- LOGIN VIEW -->
+            <div id="loginView" class="auth-view active-view">
+                <div class="form-brand-header">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="form-logo">
+                </div>
+                <div class="form-header">
+                    <h2>Welcome Back! 🚀</h2>
+                    <p>Log in to access your automation workspace</p>
+                </div>
+
+                <form id="loginForm">
+                    <label>Select Role</label>
+                    <div class="input-group">
+                        <select id="loginRole" required>
+                            <option value="" disabled selected>Select clearance role</option>
+                            <option value="admin">Administrator / Architect</option>
+                            <option value="client">Active Operator</option>
+                        </select>
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <label>Email Address</label>
+                    <div class="input-group">
+                        <input type="email" id="loginEmail" placeholder="user@gmail.com" pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" required>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <label>Password</label>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" class="password-field" placeholder="Password" required> 
+                        <i class="fa-solid fa-vault"></i>
+                        <i class="fa-solid fa-eye toggle-pass"></i>
+                    </div>
+
+                    <div class="form-utilities">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMeCheckbox" required> Remember Me (Required)
+                        </label>
+                        <a href="404.html" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <div class="error-feedback" id="loginError"></div>
+
+                    <button type="submit" class="submit-btn">
+                        Login <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="social-divider">or continue with</div>
+                <div class="social-login-icons">
+                    <a href="./404.html" class="social-btn"><i class="fa-brands fa-google"></i></a>
+                    <a href="./404.html" class="social-btn"><i class="fa-brands fa-github"></i></a>
+                    <a href="./404.html" class="social-btn"><i class="fa-brands fa-apple"></i></a>
+                </div>
+
+                <div class="switch-footer">
+                    Don't have an account? <span onclick="toggleAuthMode()">Sign Up</span>
+                </div>
+            </div>
+
+            <!-- SIGN UP VIEW -->
+            <div id="signupView" class="auth-view">
+                <div class="form-brand-header">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="form-logo">
+                </div>
+                <div class="form-header">
+                    <h2>Initialize Node ⚡</h2>
+                    <p>Register your credentials to start automating</p>
+                </div>
+
+                <form id="signupForm">
+                    <label>First Name</label>
+                    <div class="input-group">
+                        <input type="text" id="signupFirstName" placeholder="First Name" pattern="[A-Za-z]+" required>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <label>Select Role</label>
+                    <div class="input-group">
+                        <select id="signupRole" required>
+                            <option value="" disabled selected>Select clearance level</option>
+                            <option value="admin">Administrator / Architect</option>
+                            <option value="client">Active Operator</option>
+                        </select>
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <label>Email Address</label>
+                    <div class="input-group">
+                        <input type="email" id="signupEmail" placeholder="user@gmail.com" pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" required>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <label>Password</label>
+                    <div class="input-group">
+                        <input type="password" id="signupPassword" class="password-field" placeholder="Min 8 chars" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,}" required> 
+                        <i class="fa-solid fa-key"></i>
+                        <i class="fa-solid fa-eye toggle-pass"></i>
+                    </div>
+
+                    <label>Confirm Password</label>
+                    <div class="input-group">
+                        <input type="password" id="signupConfirmPassword" class="password-field" placeholder="Confirm Password" required> 
+                        <i class="fa-solid fa-key"></i>
+                        <i class="fa-solid fa-eye toggle-pass"></i>
+                    </div>
+
+                    <div class="error-feedback" id="signupError"></div>
+
+                    <button type="submit" class="submit-btn">
+                        Sign Up <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <div class="switch-footer" style="margin-top: 8px;">
+                    Already have an account? <span onclick="toggleAuthMode()">Sign In</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Three.js 3D Robot Script (Circuit nodes code completely removed) -->
+    <script>
+        const container = document.getElementById('canvas3d-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.set(0, 0, 8);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+        scene.add(ambientLight);
+
+        const cyanLight = new THREE.PointLight(0x00f0ff, 4, 60);
+        cyanLight.position.set(4, 4, 5);
+        scene.add(cyanLight);
+
+        const purpleLight = new THREE.PointLight(0x8a2be2, 3, 60);
+        purpleLight.position.set(-4, -4, 4);
+        scene.add(purpleLight);
+
+        // --- 3D ROBOT HEAD ---
+        const robotGroup = new THREE.Group();
+
+        const brightMetalMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd8dee9,
+            metalness: 0.9,
+            roughness: 0.15
+        });
+
+        const accentTealMaterial = new THREE.MeshStandardMaterial({
+            color: 0x00f0ff,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+
+        const glowingCyanMaterial = new THREE.MeshStandardMaterial({
+            color: 0x00ffff,
+            emissive: 0x00ffff,
+            emissiveIntensity: 2.0
+        });
+
+        const darkVisorMaterial = new THREE.MeshStandardMaterial({
+            color: 0x0b132b,
+            metalness: 0.95,
+            roughness: 0.1
+        });
+
+        const headGeo = new THREE.BoxGeometry(1.8, 2.1, 1.8);
+        const head = new THREE.Mesh(headGeo, brightMetalMaterial);
+        robotGroup.add(head);
+
+        const visorGeo = new THREE.BoxGeometry(1.5, 0.7, 0.3);
+        const visor = new THREE.Mesh(visorGeo, darkVisorMaterial);
+        visor.position.set(0, 0.2, 0.95);
+        robotGroup.add(visor);
+
+        const eyeGeo = new THREE.BoxGeometry(0.35, 0.15, 0.1);
+        const leftEye = new THREE.Mesh(eyeGeo, glowingCyanMaterial);
+        leftEye.position.set(-0.45, 0.2, 1.05);
+        robotGroup.add(leftEye);
+
+        const rightEye = new THREE.Mesh(eyeGeo, glowingCyanMaterial);
+        rightEye.position.set(0.45, 0.2, 1.05);
+        robotGroup.add(rightEye);
+
+        const earGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.4, 32);
+        earGeo.rotateZ(Math.PI / 2);
+        
+        const leftEar = new THREE.Mesh(earGeo, accentTealMaterial);
+        leftEar.position.set(-1.05, 0.1, 0);
+        robotGroup.add(leftEar);
+
+        const leftEarRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.04, 16, 32), glowingCyanMaterial);
+        leftEarRing.rotateY(Math.PI / 2);
+        leftEarRing.position.set(-1.05, 0.1, 0);
+        robotGroup.add(leftEarRing);
+
+        const rightEar = new THREE.Mesh(earGeo, accentTealMaterial);
+        rightEar.position.set(1.05, 0.1, 0);
+        robotGroup.add(rightEar);
+
+        const rightEarRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.04, 16, 32), glowingCyanMaterial);
+        rightEarRing.rotateY(Math.PI / 2);
+        rightEarRing.position.set(1.05, 0.1, 0);
+        robotGroup.add(rightEarRing);
+
+        const neckGeo = new THREE.CylinderGeometry(0.6, 0.7, 1.2, 32);
+        const neck = new THREE.Mesh(neckGeo, brightMetalMaterial);
+        neck.position.set(0, -1.5, 0);
+        robotGroup.add(neck);
+
+        scene.add(robotGroup);
+        robotGroup.position.set(0, 0, 0);
+        robotGroup.rotation.y = -0.3;
+
+        let mouseX = 0;
+        let mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const time = Date.now() * 0.0015;
+            
+            robotGroup.position.y = Math.sin(time) * 0.12;
+            robotGroup.rotation.y = -0.3 + mouseX * 0.8;
+            robotGroup.rotation.x = mouseY * 0.5;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        let isSignup = false;
+
+        function toggleAuthMode() {
+            const portalContainer = document.getElementById('portalContainer');
+            const loginView = document.getElementById('loginView');
+            const signupView = document.getElementById('signupView');
+            isSignup = !isSignup;
+            portalContainer.classList.toggle('signup-active', isSignup);
+
+            setTimeout(() => {
+                if (isSignup) {
+                    loginView.classList.remove('active-view');
+                    signupView.classList.add('active-view');
+                } else {
+                    signupView.classList.remove('active-view');
+                    loginView.classList.add('active-view');
+                }
+            }, 300);
+        }
+
+        document.querySelectorAll('.toggle-pass').forEach(toggleIcon => {
+            toggleIcon.addEventListener('click', function() {
+                const inputElement = this.parentElement.querySelector('.password-field');
+                if (inputElement.type === 'password') {
+                    inputElement.type = 'text';
+                    this.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    inputElement.type = 'password';
+                    this.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.innerText = ""; 
+            const userEmail = document.getElementById('loginEmail').value;
+            const selectedRole = document.getElementById('loginRole').value;
+            const rememberCheckbox = document.getElementById('rememberMeCheckbox');
+
+            if (!rememberCheckbox.checked) {
+                errorDiv.innerText = "Validation Error: You must check 'Remember Me' to log in.";
+                return;
+            }
+
+            if (!userEmail.endsWith('@gmail.com')) {
+                errorDiv.innerText = "Validation Error: Authentication restricted to valid @gmail.com accounts.";
+                return;
+            }
+            localStorage.setItem('currentUserEmail', userEmail);
+            window.location.href = selectedRole === 'admin' ? './admin.html' : 'client.html';
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorDiv = document.getElementById('signupError');
+            errorDiv.innerText = ""; 
+            const firstName = document.getElementById('signupFirstName').value;
+            const userEmail = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                errorDiv.innerText = "Validation Error: Passwords do not match.";
+                return;
+            }
+
+            if (!userEmail.endsWith('@gmail.com')) {
+                errorDiv.innerText = "Access Denied: Registrations must map to verified @gmail.com accounts.";
+                return;
+            }
+            localStorage.setItem('currentUser', firstName);
+            localStorage.setItem('currentUserEmail', userEmail);
+            alert("Account successfully created! Please sign in.");
+            toggleAuthMode();
+            document.getElementById('signupForm').reset();
+        });
+    </script>
+</body>
+</html>

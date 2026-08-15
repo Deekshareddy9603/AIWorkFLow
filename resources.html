@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - AI Workflow Automation Platform</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <style>
+        /* ==========================================================
+           PROFESSIONAL MOBILE-FIRST RESPONSIVE NAVBAR CSS
+           ========================================================== */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #070B14;
+            color: #FFFFFF;
+        }
+        /* Mobile Dropdown Menu Drawer Fix */
+        .nav-center-menu-box.mobile-active {
+            display: flex !important;
+        }
+
+        .header-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(8, 12, 22, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+            z-index: 1000;
+        }
+
+        .navbar {
+            position: relative;
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 48px;
+        }
+
+        /* Left Brand / Logo Area */
+        .nav-left-area {
+            display: flex;
+            align-items: center;
+            z-index: 1002;
+        }
+
+        .stackly-brand-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            background: transparent !important;
+            margin-top: -2px;
+        }
+
+        .stackly-logo-img {
+            width: 110px;
+            height: auto;
+            display: block;
+            mix-blend-mode: screen;
+        }
+
+        /* Right Actions Area (Login + Hamburger Menu Toggle) */
+        .nav-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1002;
+        }
+
+        .login-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+            color: #070B14;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .login-action-btn i {
+            font-size: 0.7rem;
+        }
+
+        /* Professional 3-Lines Hamburger Toggle Button */
+        .mobile-menu-hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1003;
+        }
+
+        .mobile-menu-hamburger span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background: #00F0FF;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hamburger to X Animation State */
+        .mobile-menu-hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+
+        .mobile-menu-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        /* Mobile Dropdown Menu Drawer (Fixed high z-index and explicit flex activation) */
+        .nav-center-menu-box {
+            display: none !important;
+            position: fixed;
+            top: 52px;
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 52px);
+            background: rgba(7, 11, 20, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 40px 24px;
+            gap: 16px;
+            list-style: none;
+            z-index: 9999;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-top: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        .nav-center-menu-box.mobile-active {
+            display: flex !important;
+        }
+
+        .nav-item-link {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #94A3B8;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item-link:hover, .nav-item-link.active {
+            color: #FFFFFF;
+            background: rgba(0, 240, 255, 0.15);
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Roaming Robot */
+        .roaming-robot-wrapper {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            width: 24px;
+            height: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20;
+            pointer-events: none;
+            transition: left 0.1s linear, transform 0.2s ease;
+            transform: scale(0.75);
+        }
+
+        .robot-antenna {
+            width: 2px;
+            height: 4px;
+            background: #00F0FF;
+            position: relative;
+        }
+
+        .antenna-ball {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 6px;
+            height: 6px;
+            background: #00F0FF;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #00F0FF;
+            animation: antennaBlink 1.2s infinite alternate;
+        }
+
+        .robot-head {
+            width: 20px;
+            height: 10px;
+            background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+            border-radius: 4px 4px 2px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 240, 255, 0.3);
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 2px;
+            width: 10px;
+            justify-content: space-between;
+        }
+
+        .eye {
+            width: 2.5px;
+            height: 2.5px;
+            background: #070B14;
+            border-radius: 50%;
+        }
+
+        .robot-body {
+            width: 16px;
+            height: 10px;
+            background: #0D1321;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-core-light {
+            width: 3.5px;
+            height: 3.5px;
+            background: #00F0FF;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #00F0FF;
+            animation: corePulse 0.8s infinite alternate;
+        }
+
+        .robot-legs {
+            display: flex;
+            gap: 5px;
+            width: 12px;
+            justify-content: space-between;
+        }
+
+        .leg {
+            width: 2.5px;
+            height: 5px;
+            background: #00F0FF;
+            border-radius: 0 0 2px 2px;
+        }
+
+        .walking .leg.left-leg {
+            animation: legStepLeft 0.3s infinite alternate;
+        }
+
+        .walking .leg.right-leg {
+            animation: legStepRight 0.3s infinite alternate;
+        }
+
+        @keyframes antennaBlink {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes corePulse {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes legStepLeft {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-2px) rotate(-15deg); }
+        }
+
+        @keyframes legStepRight {
+            0% { transform: translateY(-2px) rotate(15deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* ==========================================================
+           DESKTOP VIEW (Min-width: 993px)
+           ========================================================== */
+        @media (min-width: 993px) {
+            .navbar {
+                padding: 8px 30px;
+            }
+
+            .stackly-logo-img {
+                width: 190px;
+            }
+
+            .mobile-menu-hamburger {
+                display: none !important;
+            }
+
+
+            .nav-item-link {
+                max-width: none;
+                width: auto;
+                background: transparent;
+                border: none;
+                padding: 6px 14px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                border-radius: 30px;
+            }
+
+            .login-action-btn {
+                padding: 7px 18px;
+                font-size: 0.85rem;
+            }
+
+            .roaming-robot-wrapper {
+                top: 10px;
+                left: 70px;
+                transform: scale(1);
+            }
+        }
+        /* Replace your desktop media query block with this updated version to properly display the menu links and background on desktop */
+@media (min-width: 993px) {
+    .navbar {
+        padding: 8px 30px;
+    }
+
+    .stackly-logo-img {
+        width: 190px;
+    }
+
+    .mobile-menu-hamburger {
+        display: none !important;
+    }
+
+    .nav-center-menu-box {
+        display: flex !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        flex-direction: row !important;
+        background: rgba(13, 19, 33, 0.65) !important;
+        border: 1px solid rgba(0, 240, 255, 0.15) !important;
+        border-top: 1px solid rgba(0, 240, 255, 0.15) !important;
+        padding: 4px 12px !important;
+        border-radius: 50px !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+        gap: 4px !important;
+        overflow-y: visible !important;
+        backdrop-filter: none !important;
+    }
+
+    .nav-item-link {
+        max-width: none;
+        width: auto;
+        background: transparent;
+        border: none;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border-radius: 30px;
+    }
+
+    .login-action-btn {
+        padding: 7px 18px;
+        font-size: 0.85rem;
+    }
+
+    .roaming-robot-wrapper {
+        top: 10px;
+        left: 70px;
+        transform: scale(1);
+    }
+}
+        /* Replace your .nav-center-menu-box and .nav-center-menu-box.mobile-active with this to cover the full screen properly */
+.nav-center-menu-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(7, 11, 20, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding:80px 24px 40px;
+    gap: 16px;
+    list-style: none;
+    z-index: 999;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.nav-center-menu-box.mobile-active {
+    display: flex !important;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Professional Mobile-First Responsive Navbar -->
+    <header class="header-container">
+        <nav class="navbar" id="mainNavbar">
+            <div class="nav-left-area">
+                <a href="./index.html" class="stackly-brand-link">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="stackly-logo-img">
+                </a>
+            </div>
+
+            <!-- Continuous Roaming Robot ("Cash") -->
+            <div class="roaming-robot-wrapper" id="roamingRobot">
+                <div class="robot-antenna">
+                    <span class="antenna-ball"></span>
+                </div>
+                <div class="robot-head">
+                    <div class="robot-eyes">
+                        <span class="eye left-eye"></span>
+                        <span class="eye right-eye"></span>
+                    </div>
+                </div>
+                <div class="robot-body">
+                    <div class="robot-core-light"></div>
+                </div>
+                <div class="robot-legs">
+                    <span class="leg left-leg"></span>
+                    <span class="leg right-leg"></span>
+                </div>
+            </div>
+
+            <ul class="nav-center-menu-box" id="navCenterMenu">
+                <li><a href="./index.html" class="nav-item-link ">Home</a></li>
+                <li><a href="./about.html" class="nav-item-link">About Us</a></li>
+                <li><a href="./workflow.html" class="nav-item-link">WorkFlows</a></li>
+                <li><a href="./integrated.html" class="nav-item-link">Integrations</a></li>
+                <li><a href="./resources.html" class="nav-item-link active">Resources</a></li>
+                <li><a href="./contact.html" class="nav-item-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-right-actions">
+                <a href="./login.html" class="login-action-btn">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button class="mobile-menu-hamburger" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- JavaScript for Mobile Menu Toggle & Roaming Robot -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const robot = document.getElementById('roamingRobot');
+            const navbar = document.getElementById('mainNavbar');
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navCenterMenu = document.getElementById('navCenterMenu');
+
+            if (mobileToggle && navCenterMenu) {
+                mobileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navCenterMenu.classList.toggle('mobile-active');
+                    mobileToggle.classList.toggle('active');
+                    
+                    if (navCenterMenu.classList.contains('mobile-active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+
+                navCenterMenu.querySelectorAll('.nav-item-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navCenterMenu.classList.remove('mobile-active');
+                        mobileToggle.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    });
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!navCenterMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                        navCenterMenu.classList.remove('mobile-active');
+                        mobileToggle.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
+            let startX = 45;
+            let endX = navbar ? navbar.offsetWidth - 120 : 600;
+            let currentX = startX;
+            let direction = 1; 
+            let speed = 1.0;
+
+            window.addEventListener('resize', () => {
+                if (navbar) {
+                    endX = navbar.offsetWidth - 120;
+                }
+            });
+
+            function roamLoop() {
+                if (!robot) return;
+                
+                currentX += speed * direction;
+
+                if (currentX >= endX) {
+                    direction = -1;
+                    robot.style.transform = window.innerWidth <= 992 ? "scaleX(-0.75) scale(0.75)" : "scaleX(-1)";
+                } 
+                else if (currentX <= startX) {
+                    direction = 1;
+                    robot.style.transform = window.innerWidth <= 992 ? "scaleX(0.75) scale(0.75)" : "scaleX(1)";
+                }
+
+                robot.style.left = `${currentX}px`;
+                robot.classList.add('walking');
+
+                requestAnimationFrame(roamLoop);
+            }
+
+            requestAnimationFrame(roamLoop);
+        });
+        
+    </script>
+    
+    <!-- 03. Explore Resource Categories Section (Interactive Bento Grid) -->
+<section id="resource-categories" class="bento-cat-section">
+    <div class="bento-cat-container">
+        
+        <!-- Section Header -->
+        <div class="bento-cat-header">
+            <div class="bento-ct-tag">
+                
+            </div><br>
+            <br>
+            <br>
+            <br>
+            <h2 class="bento-cat-title">EXPLORE <span>RESOURCE CATEGORIES</span></h2>
+            <p class="bento-cat-subtitle">
+                Navigate our extensive library of guides, case studies, templates, and documentation built for modern engineers.
+            </p>
+        </div>
+
+        <!-- Interactive Bento Grid -->
+        <div class="bento-grid">
+            
+            <!-- Card 1: Guides -->
+            <div class="bento-card bento-span-4" data-category="guides">
+                <div class="bento-icon-box"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div class="bento-content">
+                    <h3>Engineering Guides</h3>
+                    <p>Comprehensive step-by-step documentation for deploying microservices.</p>
+                    <div class="hidden-reveal-content">
+                        <span>Includes 45+ expert architecture papers and workflow design manuals.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Card 2: Blogs -->
+            <div class="bento-card bento-span-8" data-category="blogs">
+                <div class="bento-icon-box"><i class="fa-solid fa-blog"></i></div>
+                <div class="bento-content">
+                    <h3>Developer Blogs & Insights</h3>
+                    <p>Deep-dive articles on autonomous scaling, load balancing, and AI orchestration.</p>
+                    <div class="hidden-reveal-content">
+                        <span>Weekly updates written by top infrastructure and backend engineers.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Card 3: Case Studies -->
+            <div class="bento-card bento-span-6" data-category="casestudies">
+                <div class="bento-icon-box"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="bento-content">
+                    <h3>Enterprise Case Studies</h3>
+                    <p>Real-world metrics and performance breakdowns of automated migrations.</p>
+                    <div class="hidden-reveal-content">
+                        <span>Explore how Fortune 500 teams reduced latency by 40%.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Card 4: Templates -->
+            <div class="bento-card bento-span-6" data-category="templates">
+                <div class="bento-icon-box"><i class="fa-solid fa-file-code"></i></div>
+                <div class="bento-content">
+                    <h3>Workflow Templates</h3>
+                    <p>Plug-and-play JSON & YAML pipelines ready for immediate cloud deployment.</p>
+                    <div class="hidden-reveal-content">
+                        <span>Pre-configured integrations for GitHub, Slack, Stripe, and AWS.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Card 5: Videos -->
+            <div class="bento-card bento-span-4" data-category="videos">
+                <div class="bento-icon-box"><i class="fa-solid fa-video"></i></div>
+                <div class="bento-content">
+                    <h3>Video Masterclasses</h3>
+                    <p>Visual walkthroughs and architecture teardowns.</p>
+                    <div class="hidden-reveal-content">
+                        <span>HD recordings from our annual developer summits.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Card 6: Documentation -->
+            <div class="bento-card bento-span-8" data-category="docs">
+                <div class="bento-icon-box"><i class="fa-solid fa-book"></i></div>
+                <div class="bento-content">
+                    <h3>API Reference Documentation</h3>
+                    <p>Exhaustive endpoints, SDK specifications, and authentication parameters for seamless system hooks.</p>
+                    <div class="hidden-reveal-content">
+                        <span>Interactive code playgrounds with live testing environments.</span>
+                    </div>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       03. EXPLORE RESOURCE CATEGORIES STYLING
+       ========================================== */
+    .bento-cat-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .bento-cat-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .bento-cat-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .bento-cat-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .bento-cat-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .bento-cat-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .bento-cat-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Bento Grid System */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+    }
+
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-6 { grid-column: span 6; }
+    .bento-span-8 { grid-column: span 8; }
+
+    .bento-card {
+        background: rgba(13, 19, 35, 0.75);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 28px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 260px;
+    }
+
+    .bento-card:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+        transform: translateY(-6px);
+        box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15);
+    }
+
+    .bento-icon-box {
+        width: 60px;
+        height: 60px;
+        background: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        transition: transform 0.3s ease;
+    }
+
+    .bento-card:hover .bento-icon-box {
+        transform: scale(1.1);
+        background: rgba(0, 240, 255, 0.2);
+    }
+
+    .bento-content h3 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+    }
+
+    .bento-content p {
+        font-size: 0.95rem;
+        color: #94A3B8;
+        line-height: 1.6;
+        margin-bottom: 0;
+        transition: margin-bottom 0.3s ease;
+    }
+
+    /* Hidden content expansion animation on hover */
+    .hidden-reveal-content {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        margin-top: 0;
+    }
+
+    .hidden-reveal-content span {
+        display: block;
+        font-size: 0.88rem;
+        color: #00F0FF;
+        font-family: 'Courier New', Courier, monospace;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 12px;
+        margin-top: 12px;
+    }
+
+    .bento-card:hover .hidden-reveal-content {
+        max-height: 100px;
+        opacity: 1;
+    }
+
+    .card-glow {
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 70%);
+        filter: blur(20px);
+        pointer-events: none;
+    }
+
+    @media (max-width: 1024px) {
+        .bento-span-4, .bento-span-6, .bento-span-8 {
+            grid-column: span 12;
+        }
+        .bento-cat-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- 05. Workflow Template Library Section (Dashboard + Glassmorphism with Expanded Images) -->
+<section id="workflow-templates" class="template-lib-section">
+    <div class="template-lib-bg-glow"></div>
+
+    <div class="template-lib-container">
+        
+        <!-- Section Header -->
+        <div class="template-lib-header">
+            <div class="template-lib-tag">
+                <i class="fa-solid fa-layer-group"></i> Interactive Library 
+            </div>
+            <h2 class="template-lib-title">WORKFLOW <span>TEMPLATE LIBRARY</span></h2>
+            <p class="template-lib-subtitle">
+                Explore pre-built automation pipelines and glassmorphism workflow diagrams engineered for immediate deployment.
+            </p>
+
+            <!-- Filter Categories -->
+            <div class="template-filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Blueprints</button>
+                <button class="filter-tab" data-filter="api">API Sync</button>
+                <button class="filter-tab" data-filter="ai">AI Agents</button>
+                <button class="filter-tab" data-filter="security">Security</button>
+            </div>
+        </div>
+
+        <!-- Template Cards Grid with 3D Tilt & Glassmorphism -->
+        <div class="template-cards-grid">
+            
+            <!-- Template 1 -->
+            <div class="glass-template-card" data-category="api">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./a.webp" alt="API Sync Data Grid">
+                    <span class="template-badge">JSON Schema</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Multi-Endpoint API Synchronization</h3>
+                    <p>Automate bidirectional data routing between legacy databases and modern GraphQL endpoints.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 1.2k Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="glass-template-card" data-category="ai">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./b.webp" alt="Neural Pipeline AI">
+                    <span class="template-badge">Neural Pipeline</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Autonomous LLM Agent Swarm</h3>
+                    <p>Orchestrate cooperative multi-agent loops to review code pull requests and auto-patch bugs.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 3.4k Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="glass-template-card" data-category="security">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./c.webp" alt="Zero Trust Cyber Security">
+                    <span class="template-badge">Zero-Trust</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Encrypted Token Enclave Pipeline</h3>
+                    <p>Secure webhook verification handler implementing real-time payload sanitization and mTLS.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 950 Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 4 -->
+            <div class="glass-template-card" data-category="api">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./d.webp" alt="Cloud Infrastructure Node">
+                    <span class="template-badge">Cloud Webhook</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Real-Time Event Webhook Router</h3>
+                    <p>High-throughput event gateway designed to filter and redirect webhook payloads instantly.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 2.1k Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 5 -->
+            <div class="glass-template-card" data-category="ai">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./e.webp" alt="Deep Neural Core">
+                    <span class="template-badge">Deep Neural</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Heuristic Self-Healing Script Loop</h3>
+                    <p>Autonomous routines that intercept production runtime crashes and hotfix broken variables.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 4.8k Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 6 -->
+            <div class="glass-template-card" data-category="security">
+                <div class="template-img-wrapper">
+                    <div class="template-img-overlay"></div>
+                    <img src="./img 3.webp" alt="Cyber Security Enclave">
+                    <span class="template-badge">Firewall Matrix</span>
+                </div>
+                <div class="template-card-body">
+                    <h3>Distributed DDoS & Shield Core</h3>
+                    <p>Edge-optimized proxy cluster providing multi-layered traffic filtering and bot mitigation.</p>
+                    <div class="template-meta">
+                      <span><i class="fa-solid fa-bolt"></i> 1.9k Uses</span>
+                      <a href="./404.html" class="template-action-link">Deploy <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       05. WORKFLOW TEMPLATE LIBRARY STYLING
+       ========================================== */
+    .template-lib-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .template-lib-bg-glow {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 900px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, rgba(138, 43, 226, 0.08) 60%, transparent 80%);
+        filter: blur(160px);
+        pointer-events: none;
+    }
+
+    .template-lib-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .template-lib-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 50px;
+    }
+
+    .template-lib-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .template-lib-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .template-lib-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .template-lib-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    /* Filter Tabs */
+    .template-filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        background: rgba(13, 19, 35, 0.8);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        color: #94A3B8;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .filter-tab:hover, .filter-tab.active {
+        background: rgba(0, 240, 255, 0.12);
+        border-color: rgba(0, 240, 255, 0.5);
+        color: #00F0FF;
+    }
+
+    /* Grid Layout */
+    .template-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .glass-template-card {
+        background: rgba(13, 19, 35, 0.75);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .glass-template-card:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+        transform: translateY(-6px);
+        box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15);
+    }
+
+    .template-img-wrapper {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .template-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .glass-template-card:hover .template-img-wrapper img {
+        transform: scale(1.08);
+    }
+
+    .template-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(13, 19, 35, 0.9), transparent 60%);
+        z-index: 1;
+    }
+
+    .template-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 2;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #00F0FF;
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 5px 12px;
+        border-radius: 8px;
+        text-transform: uppercase;
+    }
+
+    .template-card-body {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: space-between;
+    }
+
+    .template-card-body h3 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .template-card-body p {
+        font-size: 0.92rem;
+        color: #94A3B8;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .template-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 18px;
+        font-size: 0.85rem;
+        font-family: 'Courier New', Courier, monospace;
+        color: #94A3B8;
+    }
+
+    .template-action-link {
+        color: #00F0FF;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: gap 0.3s ease;
+    }
+
+    .template-action-link:hover {
+        gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+        .template-cards-grid { grid-template-columns: 1fr; }
+        .template-lib-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- JavaScript for Section 05: Dynamic Category Filtering -->
+<!-- JavaScript for Section 05: Dynamic Category Filtering & Animations -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const templateCards = document.querySelectorAll('.glass-template-card');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab styling
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const selectedFilter = tab.getAttribute('data-filter');
+
+                templateCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+
+                    if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0) scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px) scale(0.95)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    });
+</script>
+<!-- 06. AI Video & Tutorials Section (Cinematic Streaming Layout) -->
+<section id="ai-video-tutorials" class="video-stream-section">
+    <div class="video-stream-bg-glow"></div>
+
+    <div class="video-stream-container">
+        
+        <!-- Section Header -->
+        <div class="video-stream-header">
+            <div class="video-stream-tag">
+                <i class="fa-solid fa-play-circle"></i> Cinematic Streaming 
+            </div>
+            <h2 class="video-stream-title">AI VIDEO & <span>TUTORIALS</span></h2>
+            <p class="video-stream-subtitle">
+                Immerse yourself in our cinematic masterclasses featuring large-scale streaming showcases and interactive tutorial cards.
+            </p>
+        </div>
+
+        <!-- Cinematic Streaming Layout Grid -->
+        <div class="video-stream-grid">
+            
+            <!-- Featured Large Central Video Screen -->
+            <div class="central-video-card">
+                <div class="video-thumbnail-wrapper">
+                    <img src="./img 4.webp" alt="AI Automation Masterclass">
+                    <div class="video-overlay-gradient"></div>
+                    <div class="pulse-play-btn">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <div class="streaming-live-badge">
+                        <i class="fa-solid fa-circle"></i> Featured Stream
+                    </div>
+                </div>
+                <div class="central-video-info">
+                    <span class="video-meta-tag">Masterclass • 42 Min</span>
+                    <h3>Architecting Autonomous Agent Swarms at Scale</h3>
+                    <p>An end-to-end cinematic guide on deploying self-healing production loops and multi-agent systems.</p>
+                </div>
+            </div>
+
+            <!-- Smaller Tutorial Cards Side Stack -->
+            <div class="tutorial-side-stack">
+                
+                <div class="tutorial-card-item">
+                    <div class="tutorial-thumb">
+                        <img src="./img 5.webp" alt="Tutorial Thumbnail">
+                        <div class="mini-play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="tutorial-card-text">
+                        <span class="tutorial-duration">15 Min</span>
+                        <h4>Zero-Trust Webhooks & mTLS Handshakes</h4>
+                    </div>
+                </div>
+
+                <div class="tutorial-card-item">
+                    <div class="tutorial-thumb">
+                        <img src="./img 6.webp" alt="Tutorial Thumbnail">
+                        <div class="mini-play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="tutorial-card-text">
+                        <span class="tutorial-duration">22 Min</span>
+                        <h4>Optimizing GraphQL Edge Routing</h4>
+                    </div>
+                </div>
+
+                <div class="tutorial-card-item">
+                    <div class="tutorial-thumb">
+                        <img src="./f.webp" alt="Tutorial Thumbnail">
+                        <div class="mini-play-btn"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="tutorial-card-text">
+                        <span class="tutorial-duration">18 Min</span>
+                        <h4>Neural Pipeline Error Mitigation</h4>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       06. AI VIDEO & TUTORIALS STYLING
+       ========================================== */
+    .video-stream-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .video-stream-bg-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1000px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(170px);
+        pointer-events: none;
+    }
+
+    .video-stream-container {
+        max-width: 1250px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .video-stream-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .video-stream-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .video-stream-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .video-stream-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .video-stream-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Grid Layout */
+    .video-stream-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 30px;
+        align-items: center;
+    }
+
+    /* Central Video Card */
+    .central-video-card {
+        background: rgba(13, 19, 35, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        transition: all 0.4s ease;
+    }
+
+    .central-video-card:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+        box-shadow: 0 40px 80px rgba(0, 240, 255, 0.2);
+    }
+
+    .video-thumbnail-wrapper {
+        position: relative;
+        height: 380px;
+        overflow: hidden;
+    }
+
+    .video-thumbnail-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .central-video-card:hover .video-thumbnail-wrapper img {
+        transform: scale(1.05);
+    }
+
+    .video-overlay-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(13, 19, 35, 0.95) 10%, rgba(3, 5, 11, 0.3) 70%);
+        z-index: 1;
+    }
+
+    .streaming-live-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 3;
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        color: #00F0FF;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+    }
+
+    .streaming-live-badge i {
+        font-size: 0.5rem;
+        color: #00F0FF;
+        animation: pulseLive 1.5s infinite;
+    }
+
+    @keyframes pulseLive {
+        0% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(1.4); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    .pulse-play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+        width: 75px;
+        height: 75px;
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #070A14;
+        font-size: 1.5rem;
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        animation: btnPulse 2s infinite;
+    }
+
+    @keyframes btnPulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.5); }
+        70% { box-shadow: 0 0 0 20px rgba(0, 240, 255, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+    }
+
+    .central-video-card:hover .pulse-play-btn {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .central-video-info {
+        padding: 35px;
+    }
+
+    .video-meta-tag {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: #8A2BE2;
+        background: rgba(138, 43, 226, 0.12);
+        border: 1px solid rgba(138, 43, 226, 0.3);
+        padding: 5px 12px;
+        border-radius: 6px;
+        display: inline-block;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .central-video-info h3 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+    }
+
+    .central-video-info p {
+        font-size: 0.95rem;
+        color: #94A3B8;
+        line-height: 1.6;
+    }
+
+    /* Tutorial Side Stack */
+    .tutorial-side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .tutorial-card-item {
+        background: rgba(13, 19, 35, 0.75);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 20px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .tutorial-card-item:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+        transform: translateX(6px);
+        background: rgba(13, 19, 35, 0.95);
+    }
+
+    .tutorial-thumb {
+        position: relative;
+        width: 110px;
+        height: 80px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .tutorial-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .tutorial-card-item:hover .tutorial-thumb img {
+        transform: scale(1.1);
+    }
+
+    .mini-play-btn {
+        position: absolute;
+        inset: 0;
+        background: rgba(3, 5, 11, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        font-size: 0.9rem;
+        opacity: 0.8;
+        transition: opacity 0.3s ease;
+    }
+
+    .tutorial-card-item:hover .mini-play-btn {
+        opacity: 1;
+    }
+
+    .tutorial-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .tutorial-duration {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.72rem;
+        color: #00F0FF;
+        font-weight: 700;
+    }
+
+    .tutorial-card-text h4 {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.3;
+    }
+
+    @media (max-width: 1024px) {
+        .video-stream-grid { grid-template-columns: 1fr; }
+        .video-stream-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- 07. Case Study Stories Section (Scroll Storytelling: Problem -> Automation -> Result) -->
+<section id="case-study-stories" class="case-study-section">
+    <div class="case-study-bg-glow"></div>
+
+    <div class="case-study-container">
+        
+        <!-- Section Header -->
+        <div class="case-study-header">
+            <div class="case-study-tag">
+                <i class="fa-solid fa-chart-line"></i> Scroll Storytelling 
+            </div>
+            <h2 class="case-study-title">CASE STUDY <span>STORIES</span></h2>
+            <p class="case-study-subtitle">
+                Experience end-to-end transformation stories broken down through our Problem → Automation → Result framework.
+            </p>
+        </div>
+
+        <!-- Full-Width Storytelling Matrix -->
+        <div class="story-matrix-stack">
+            
+            <!-- Story Card 1 -->
+            <div class="story-flow-card">
+                <div class="story-image-side" style="background-image: url('./b.webp');">
+                    <div class="story-img-overlay"></div>
+                    <div class="story-badge">Case 01  Fintech Cloud</div>
+                </div>
+                <div class="story-content-side">
+                    <h3>Global Payment Gateway Latency Reduction</h3>
+                    
+                    <div class="story-flow-steps">
+                        <div class="flow-step-item">
+                            <span class="step-tag problem-tag">Problem</span>
+                            <p>Legacy monolithic routing caused a 1,400ms transaction delay during peak retail volume surges.</p>
+                        </div>
+                        <div class="flow-step-item">
+                            <span class="step-tag automation-tag">Automation</span>
+                            <p>Deployed sub-15ms edge routing clusters with autonomous webhook failover and load distribution.</p>
+                        </div>
+                        <div class="flow-step-item">
+                            <span class="step-tag result-tag">Result</span>
+                            <p>Achieved a <strong>94% latency drop</strong> and sustained zero-downtime execution loops.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-footer-metric">
+                        <div class="metric-box">
+                            <span class="metric-num">-94%</span>
+                            <span class="metric-label">Latency Drop</span>
+                        </div>
+                        <a href="./404.html" class="story-read-link">Full Case Breakdown <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card 2 -->
+            <div class="story-flow-card reverse-layout">
+                <div class="story-image-side" style="background-image: url('./d3.webp');">
+                    <div class="story-img-overlay"></div>
+                    <div class="story-badge">Case 02 Enterprise SaaS</div>
+                </div>
+                <div class="story-content-side">
+                    <h3>Autonomous CI/CD Self-Healing Pipelines</h3>
+                    
+                    <div class="story-flow-steps">
+                        <div class="flow-step-item">
+                            <span class="step-tag problem-tag">Problem</span>
+                            <p>Frequent dependency breaking changes flooded engineering teams with manual bug patches.</p>
+                        </div>
+                        <div class="flow-step-item">
+                            <span class="step-tag automation-tag">Automation</span>
+                            <p>Integrated cooperative multi-agent LLM swarms to intercept runtime exceptions and hotfix code.</p>
+                        </div>
+                        <div class="flow-step-item">
+                            <span class="step-tag result-tag">Result</span>
+                            <p>Reduced manual patch resolution time from 4 hours down to <strong>under 3 minutes</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-footer-metric">
+                        <div class="metric-box">
+                            <span class="metric-num">3 Min</span>
+                            <span class="metric-label">Resolution Time</span>
+                        </div>
+                        <a href="./404.html" class="story-read-link">Full Case Breakdown <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       07. CASE STUDY STORIES STYLING
+       ========================================== */
+    .case-study-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #020307;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .case-study-bg-glow {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1000px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(170px);
+        pointer-events: none;
+    }
+
+    .case-study-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .case-study-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .case-study-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .case-study-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .case-study-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .case-study-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Story Stack */
+    .story-matrix-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .story-flow-card {
+        background: rgba(13, 19, 35, 0.75);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 32px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.1fr 1.3fr;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        transition: border-color 0.4s ease;
+    }
+
+    .story-flow-card:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+    }
+
+    .reverse-layout {
+        grid-template-columns: 1.3fr 1.1fr;
+    }
+
+    .reverse-layout .story-image-side {
+        order: 2;
+    }
+
+    .reverse-layout .story-content-side {
+        order: 1;
+    }
+
+    .story-image-side {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        min-height: 450px;
+    }
+
+    .story-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(3, 5, 11, 0.8), transparent);
+    }
+
+    .story-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 2;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #00F0FF;
+        background: rgba(13, 19, 35, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 8px;
+        text-transform: uppercase;
+    }
+
+    .story-content-side {
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .story-content-side h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 25px;
+        line-height: 1.2;
+    }
+
+    /* Problem -> Automation -> Result Flow */
+    .story-flow-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 30px;
+        border-left: 2px solid rgba(0, 240, 255, 0.2);
+        padding-left: 20px;
+    }
+
+    .flow-step-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .step-tag {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        width: fit-content;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+
+    .problem-tag { color: #FF4D4D; background: rgba(255, 77, 77, 0.1); border: 1px solid rgba(255, 77, 77, 0.3); }
+    .automation-tag { color: #00F0FF; background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3); }
+    .result-tag { color: #00FF88; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); }
+
+    .flow-step-item p {
+        font-size: 0.92rem;
+        color: #94A3B8;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .flow-step-item p strong {
+        color: #FFFFFF;
+    }
+
+    .story-footer-metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 20px;
+    }
+
+    .metric-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .metric-num {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #00F0FF;
+        line-height: 1;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .metric-label {
+        font-size: 0.75rem;
+        color: #94A3B8;
+        text-transform: uppercase;
+        margin-top: 4px;
+    }
+
+    .story-read-link {
+        color: #00F0FF;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: gap 0.3s ease;
+    }
+
+    .story-read-link:hover {
+        gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+        .story-flow-card, .reverse-layout { grid-template-columns: 1fr; }
+        .reverse-layout .story-image-side { order: 1; }
+        .reverse-layout .story-content-side { order: 2; }
+        .story-image-side { min-height: 280px; }
+        .case-study-title { font-size: 2.8rem; }
+        .story-content-side { padding: 30px; }
+    }
+</style>
+<!-- 09. AI Insights & Statistics Section (Data Visualization + Futuristic) -->
+<section id="ai-insights-statistics" class="insights-section">
+    <div class="insights-bg-glow"></div>
+
+    <div class="insights-container">
+        
+        <!-- Section Header -->
+        <div class="insights-header">
+            <div class="insights-tag">
+                <i class="fa-solid fa-chart-pie"></i> Data Visualization 
+            </div>
+            <h2 class="insights-title">AI INSIGHTS & <span>STATISTICS</span></h2>
+            <p class="insights-subtitle">
+                Real-time metrics, predictive automation trends, and advanced analytics visualized through futuristic data streams.
+            </p>
+        </div>
+
+        <!-- Statistics Grid Layout -->
+        <div class="insights-grid">
+            
+            <!-- Large Main Statistic & Chart Card -->
+            <div class="insight-main-card">
+                <div class="insight-card-header">
+                    <span class="chart-badge"><i class="fa-solid fa-wave-square"></i> Live Throughput</span>
+                    <span class="chart-period">Last 24 Hours</span>
+                </div>
+                <div class="insight-main-value">
+                    <h3>99.98%</h3>
+                    <p>Execution Efficiency Index</p>
+                </div>
+                <!-- Simulated Futuristic Graph Lines -->
+                <div class="futuristic-graph-sim">
+                    <div class="graph-line-glow"></div>
+                    <div class="graph-data-point p1"></div>
+                    <div class="graph-data-point p2"></div>
+                    <div class="graph-data-point p3"></div>
+                </div>
+            </div>
+
+            <!-- Side Metric Cards Stack -->
+            <div class="insight-side-stack">
+                
+                <div class="insight-mini-card">
+                    <div class="mini-icon cyan"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="mini-content">
+                        <span class="mini-num">14.2ms</span>
+                        <span class="mini-label">Avg Edge Latency</span>
+                    </div>
+                </div>
+
+                <div class="insight-mini-card">
+                    <div class="mini-icon purple"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="mini-content">
+                        <span class="mini-num">1.4M+</span>
+                        <span class="mini-label">Active Swarm Nodes</span>
+                    </div>
+                </div>
+
+                <div class="insight-mini-card">
+                    <div class="mini-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span class="mini-num">Zero</span>
+                    <span class="mini-label">Unresolved Breaches</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       09. AI INSIGHTS & STATISTICS STYLING
+       ========================================== */
+    .insights-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #020307;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .insights-bg-glow {
+        position: absolute;
+        top: 30%;
+        left: 20%;
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(170px);
+        pointer-events: none;
+    }
+
+    .insights-container {
+        max-width: 1250px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .insights-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .insights-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .insights-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .insights-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .insights-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Grid Layout */
+    .insights-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 30px;
+        align-items: center;
+    }
+
+    /* Main Card */
+    .insight-main-card {
+        background: rgba(13, 19, 35, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 32px;
+        padding: 40px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .insight-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .chart-badge {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #00F0FF;
+        background: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 6px 14px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+    }
+
+    .chart-period {
+        font-size: 0.82rem;
+        color: #94A3B8;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .insight-main-value h3 {
+        font-size: 4rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        line-height: 1;
+        margin-bottom: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        background: linear-gradient(135deg, #FFFFFF, #00F0FF);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .insight-main-value p {
+        font-size: 1.05rem;
+        color: #94A3B8;
+    }
+
+    /* Futuristic Graph Mock */
+    .futuristic-graph-sim {
+        position: relative;
+        height: 120px;
+        margin-top: 40px;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        border-left: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .graph-line-glow {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: linear-gradient(180deg, rgba(0, 240, 255, 0.2) 0%, transparent 100%);
+        clip-path: polygon(0% 80%, 20% 40%, 40% 60%, 60% 20%, 80% 40%, 100% 10%, 100% 100%, 0% 100%);
+    }
+
+    .graph-data-point {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #00F0FF;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #00F0FF;
+    }
+
+    .p1 { left: 20%; bottom: 46px; }
+    .p2 { left: 60%; bottom: 82px; }
+    .p3 { left: 90%; bottom: 98px; }
+
+    /* Side Stack */
+    .insight-side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .insight-mini-card {
+        background: rgba(13, 19, 35, 0.75);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 20px;
+        padding: 20px 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .insight-mini-card:hover {
+        border-color: rgba(0, 240, 255, 0.6);
+        transform: translateX(6px);
+    }
+
+    .mini-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .mini-icon.cyan { background: rgba(0, 240, 255, 0.1); color: #00F0FF; border: 1px solid rgba(0, 240, 255, 0.3); }
+    .mini-icon.purple { background: rgba(138, 43, 226, 0.1); color: #8A2BE2; border: 1px solid rgba(138, 43, 226, 0.3); }
+    .mini-icon.green { background: rgba(0, 255, 136, 0.1); color: #00FF88; border: 1px solid rgba(0, 255, 136, 0.3); }
+
+    .mini-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .mini-num {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1;
+    }
+
+    .mini-label {
+        font-size: 0.85rem;
+        color: #94A3B8;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 1024px) {
+        .insights-grid { grid-template-columns: 1fr; }
+        .insights-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- 10. Your Automation Learning Journey Section (Cinematic + 3D Futuristic Roadmap) -->
+<section id="automation-learning-journey" class="journey-section">
+    <div class="journey-bg-glow"></div>
+
+    <div class="journey-container">
+        
+        <!-- Section Header -->
+        <div class="journey-header">
+            <div class="journey-tag">
+                <i class="fa-solid fa-road"></i> Cinematic Roadmap 
+            </div>
+            <h2 class="journey-title">AUTOMATION <span>LEARNING JOURNEY</span></h2>
+            <p class="journey-subtitle">
+                Master the full lifecycle from initial concept to enterprise-grade scaling through our immersive 5-stage interactive path.
+            </p>
+        </div>
+
+        <!-- Vertical Cinematic Journey Milestones -->
+        <div class="journey-roadmap-track">
+            <div class="roadmap-glowing-line"></div>
+
+            <!-- Stage 01: Learn -->
+            <div class="journey-node-item">
+                <div class="node-marker">01</div>
+                <div class="node-card">
+                    <span class="node-stage-tag learn-tag">Stage 01  Learn</span>
+                    <h3>Foundational Intelligence & Architecture</h3>
+                    <p>Immerse your team in core AI paradigms, neural routing logic, and zero-trust webhooks mechanics.</p>
+                </div>
+            </div>
+
+            <!-- Stage 02: Explore -->
+            <div class="journey-node-item reverse-node">
+                <div class="node-marker">02</div>
+                <div class="node-card">
+                    <span class="node-stage-tag explore-tag">Stage 02  Explore</span>
+                    <h3>Sandbox Environments & Edge Prototyping</h3>
+                    <p>Test multi-agent LLM loops and validate edge streaming frameworks in isolated, high-speed sandboxes.</p>
+                </div>
+            </div>
+
+            <!-- Stage 03: Build -->
+            <div class="journey-node-item">
+                <div class="node-marker">03</div>
+                <div class="node-card">
+                    <span class="node-stage-tag build-tag">Stage 03  Build</span>
+                    <h3>Custom Pipeline Construction</h3>
+                    <p>Assemble production-ready microservices, reactive UI components, and automated CI/CD healing routines.</p>
+                </div>
+            </div>
+
+            <!-- Stage 04: Automate -->
+            <div class="journey-node-item reverse-node">
+                <div class="node-marker">04</div>
+                <div class="node-card">
+                    <span class="node-stage-tag automate-tag">Stage 04  Automate</span>
+                    <h3>Autonomous Swarm Deployment</h3>
+                    <p>Launch self-governing clusters equipped with sub-15ms edge routing and instant error interception.</p>
+                </div>
+            </div>
+
+            <!-- Stage 05: Scale -->
+            <div class="journey-node-item">
+                <div class="node-marker">05</div>
+                <div class="node-card final-node-card">
+                    <span class="node-stage-tag scale-tag">Stage 05  Scale</span>
+                    <h3>Enterprise Expansion & Global Grid</h3>
+                    <p>Expand across global regions with unlimited node scaling, advanced data visualizations, and robust security matrices.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       10. YOUR AUTOMATION LEARNING JOURNEY STYLING
+       ========================================== */
+    .journey-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #03050B;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .journey-bg-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1000px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(170px);
+        pointer-events: none;
+    }
+
+    .journey-container {
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .journey-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 80px;
+    }
+
+    .journey-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .journey-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .journey-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .journey-subtitle {
+        font-size: 1.12rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* Roadmap Track Layout */
+    .journey-roadmap-track {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .roadmap-glowing-line {
+        position: absolute;
+        top: 40px;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        background: linear-gradient(180deg, #00F0FF, #8A2BE2, #00F0FF);
+        box-shadow: 0 0 20px #00F0FF;
+        z-index: 1;
+    }
+
+    .journey-node-item {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .journey-node-item:nth-child(odd) {
+        justify-content: flex-start;
+    }
+
+    .journey-node-item:nth-child(even) {
+        justify-content: flex-end;
+    }
+
+    .node-marker {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 50px;
+        background: #070A14;
+        border: 2px solid #00F0FF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.9rem;
+        font-weight: 900;
+        color: #00F0FF;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        z-index: 3;
+    }
+
+    .node-card {
+        width: 44%;
+        background: rgba(13, 19, 35, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s ease;
+    }
+
+    .node-card:hover {
+        border-color: rgba(0, 240, 255, 0.7);
+        transform: translateY(-5px);
+        box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15);
+    }
+
+    .node-stage-tag {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 6px;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+
+    .learn-tag { color: #00F0FF; background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3); }
+    .explore-tag { color: #8A2BE2; background: rgba(138, 43, 226, 0.1); border: 1px solid rgba(138, 43, 226, 0.3); }
+    .build-tag { color: #FFD700; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); }
+    .automate-tag { color: #FF4D4D; background: rgba(255, 77, 77, 0.1); border: 1px solid rgba(255, 77, 77, 0.3); }
+    .scale-tag { color: #00FF88; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); }
+
+    .node-card h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .node-card p {
+        font-size: 0.92rem;
+        color: #94A3B8;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .final-node-card {
+        border-color: rgba(0, 255, 136, 0.4);
+        background: linear-gradient(135deg, rgba(13, 19, 35, 0.9), rgba(0, 255, 136, 0.05));
+    }
+
+    @media (max-width: 900px) {
+        .roadmap-glowing-line { left: 25px; }
+        .node-marker { left: 25px; transform: none; }
+        .journey-node-item, .journey-node-item:nth-child(odd), .journey-node-item:nth-child(even) { justify-content: flex-end; }
+        .node-card { width: calc(100% - 70px); }
+        .journey-title { font-size: 2.8rem; }
+    }
+</style>
+<!-- 11. Interactive Learning Callout Section (Form, Button redirecting to 404, Right Image, Left Explanation) -->
+<section id="interactive-learning-callout" class="callout-section">
+    <div class="callout-bg-glow"></div>
+
+    <div class="callout-container">
+        
+        <!-- Grid Layout: Left Content & Form, Right Image -->
+        <div class="callout-grid">
+            
+            <!-- Left Side: Explanation, Form & Button -->
+            <div class="callout-content-side">
+                <div class="callout-tag">
+                    <i class="fa-solid fa-graduation-cap"></i> Interactive Module 
+                </div>
+                <h2 class="callout-title">MASTER THE CRAFT WITH <span>EXPERT GUIDANCE</span></h2>
+                <p class="callout-subtitle">
+                    Accelerate your automation journey with hands-on labs, live telemetry streams, and direct access to multi-agent architectures.
+                </p>
+
+                <!-- Interactive Form with Button Redirecting to 404 -->
+                <form class="callout-action-form" action="404.html" method="GET">
+                    <div class="form-input-group">
+                        <input type="email" placeholder="Enter your corporate email..." required class="callout-email-input">
+                        <button type="submit" class="callout-redirect-btn">
+                            Learn With Us <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <span class="form-helper-text"><i class="fa-solid fa-shield-halved"></i> Instant secure sandbox access. No credit card required.</span>
+                </form>
+            </div>
+
+            <!-- Right Side: Futuristic Cyber / AI Image -->
+            <div class="callout-image-side">
+                <div class="callout-image-frame">
+                    <img src="./d5.webp" alt="Futuristic Learning Abstract">
+                    <div class="callout-img-glow"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    /* ==========================================
+       11. INTERACTIVE LEARNING CALLOUT STYLING
+       ========================================== */
+    .callout-section {
+        position: relative;
+        width: 100%;
+        padding: 70px 20px;
+        background: #020307;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .callout-bg-glow {
+        position: absolute;
+        top: 30%;
+        right: 10%;
+        width: 900px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(138, 43, 226, 0.06) 60%, transparent 80%);
+        filter: blur(170px);
+        pointer-events: none;
+    }
+
+    .callout-container {
+        max-width: 1250px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .callout-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    /* Left Side */
+    .callout-content-side {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .callout-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 240, 255, 0.08);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: #00F0FF;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        width: fit-content;
+    }
+
+    .callout-title {
+        font-size: 3.2rem;
+        font-weight: 900;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .callout-title span {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .callout-subtitle {
+        font-size: 1.1rem;
+        color: #94A3B8;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    /* Form Layout */
+    .callout-action-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-input-group {
+        display: flex;
+        gap: 12px;
+        background: rgba(13, 19, 35, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 8px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        transition: border-color 0.3s ease;
+    }
+
+    .form-input-group:focus-within {
+        border-color: rgba(0, 240, 255, 0.8);
+    }
+
+    .callout-email-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        padding: 14px 20px;
+        color: #FFFFFF;
+        font-size: 0.95rem;
+        outline: none;
+    }
+
+    .callout-email-input::placeholder {
+        color: #64748B;
+    }
+
+    .callout-redirect-btn {
+        background: linear-gradient(135deg, #00F0FF, #8A2BE2);
+        color: #03050B;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .callout-redirect-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 240, 255, 0.4);
+    }
+
+    .form-helper-text {
+        font-size: 0.8rem;
+        color: #64748B;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding-left: 5px;
+    }
+
+    .form-helper-text i {
+        color: #00FF88;
+    }
+
+    /* Right Side Image */
+    .callout-image-side {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .callout-image-frame {
+        position: relative;
+        width: 100%;
+        height: 420px;
+        border-radius: 32px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .callout-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.05);
+        transition: transform 0.6s ease;
+    }
+
+    .callout-image-frame:hover img {
+        transform: scale(1);
+    }
+
+    .callout-img-glow {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(3, 5, 11, 0.6), transparent);
+        pointer-events: none;
+    }
+
+    @media (max-width: 1024px) {
+        .callout-grid { grid-template-columns: 1fr; gap: 40px; }
+        .callout-title { font-size: 2.6rem; }
+        .form-input-group { flex-direction: column; background: transparent; border: none; padding: 0; gap: 15px; box-shadow: none; }
+        .callout-email-input { background: rgba(13, 19, 35, 0.8); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 14px; }
+        .callout-redirect-btn { width: 100%; justify-content: center; }
+    }
+</style>
+<footer id="neural-footer" class="foot-section">
+    <div class="foot-mesh-bg"></div>
+    <div class="foot-container">
+        
+        <!-- Main Footer Content Grid -->
+        <div class="foot-grid">
+            
+            <!-- Column 1: Brand Info, Logo & Bio -->
+            <div class="foot-col foot-brand-col">
+                <div class="foot-logo-wrapper">
+                    <!-- Logo image rendered naturally without a background box -->
+                      <a href="./index.html" class="stackly-brand-link">
+                    <img src="./vi.jpeg" alt="Stackly Logo" class="foot-logo-img"></a>
+                    
+                </div>
+                <p class="foot-bio">
+                    Empowering global enterprise operations with autonomous synaptic mesh routing, sub-millisecond tensor pipelines, and infinite cloud scaling architecture.
+                </p>
+                <div class="foot-social-cluster">
+                    <a href="404.html" class="foot-social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="X (Twitter)"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="404.html" class="foot-social-icon" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Navigation Links -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Quick Lines</h4>
+                <ul class="foot-links">
+                    <li><a href="./index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="./about.html"><i class="fa-solid fa-angle-right"></i> About</a></li>
+                    <li><a href="./workflow.html"><i class="fa-solid fa-angle-right"></i> WorkFlows</a></li>
+                    <li><a href="./integrated.html"><i class="fa-solid fa-angle-right"></i> Integrations</a></li>
+                    <li><a href="./resources.html"><i class="fa-solid fa-angle-right"></i> Resources</a></li>
+                    <li><a href="./contact.html"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Enterprise Resources -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Resources</h4>
+                <ul class="foot-links">
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Documentation</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> API Reference</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Security Compliance</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> System Status</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> Pricing Matrix</a></li>
+                    <li><a href="404.html"><i class="fa-solid fa-angle-right"></i> WorkFlow Grid</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Telemetry (Phone & Email) -->
+            <div class="foot-col">
+                <h4 class="foot-heading">Direct Telemetry</h4>
+                <ul class="foot-contact-list">
+                    <li>
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <span>Global Support Line</span>
+                            <a href="tel:+18005550199">+91 8173667324</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                        <div>
+                            <span>Secure Transmission</span>
+                            <a href="mailto:support@stackly.io">support@stackly.io</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span>Command Hub</span>
+                            <small>Salem TamilNadu</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="foot-bottom-bar">
+            <p>&copy; 2026 Stackly Workflow. All rights reserved. Powered by Autonomous Neural Grids.</p>
+            <div class="foot-legal-links">
+                <a href="404.html">Privacy Policy</a>
+                <span>&bull;</span>
+                <a href="404.html">Terms of Service</a>
+                <span>&bull;</span>
+                <a href="404.html">Security Protocol</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<style>
+    /* ==========================================
+       PROFESSIONAL FOOTER CSS STYLING
+       ========================================== */
+    .foot-section {
+        position: relative;
+        width: 100%;
+        background: black;
+        color: #94A3B8;
+        padding: 70px 20px 30px;
+        border-top: 1px solid rgba(0, 240, 255, 0.15);
+        overflow: hidden;
+    }
+
+    .foot-mesh-bg {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(138, 43, 226, 0.02) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: 1;
+    }
+
+    .foot-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Grid Layout */
+    .foot-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+        gap: 40px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .foot-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Brand Section */
+    .foot-logo-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .foot-logo-img {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        margin-top: -50px;
+    }
+
+    .foot-logo-text {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+       
+    }
+
+    .foot-logo-text span {
+        color: #00F0FF;
+    }
+
+    .foot-bio {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #94A3B8;
+        margin-top: -50px;
+    }
+
+    .foot-social-cluster {
+        display: flex;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .foot-social-icon {
+        width: 38px;
+        height: 38px;
+        background: rgba(13, 19, 35, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00F0FF;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .foot-social-icon:hover {
+        background: rgba(0, 240, 255, 0.15);
+        border-color: #00F0FF;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Headings */
+    .foot-heading {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 4px;
+        letter-spacing: 0.01em;
+    }
+
+    /* Navigation Links */
+    .foot-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .foot-links li a {
+        color: #94A3B8;
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .foot-links li a i {
+        font-size: 0.75rem;
+        color: #00F0FF;
+        transition: transform 0.3s ease;
+    }
+
+    .foot-links li a:hover {
+        color: #00F0FF;
+        transform: translateX(4px);
+    }
+
+    .foot-links li a:hover i {
+        transform: translateX(2px);
+    }
+
+    /* Contact List */
+    .foot-contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .foot-contact-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .foot-contact-list li i {
+        font-size: 1.1rem;
+        color: #00F0FF;
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    .foot-contact-list span {
+        display: block;
+        font-size: 0.78rem;
+        font-family: 'Courier New', Courier, monospace;
+        color: #64748B;
+        margin-bottom: 2px;
+    }
+
+    .foot-contact-list a,
+    .foot-contact-list small {
+        font-size: 0.95rem;
+        color: #CBD5E1;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .foot-contact-list a:hover {
+        color: #00F0FF;
+    }
+
+    /* Bottom Bar */
+    .foot-bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 30px;
+        font-size: 0.88rem;
+        color: #64748B;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .foot-legal-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .foot-legal-links a {
+        color: #94A3B8;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .foot-legal-links a:hover {
+        color: #00F0FF;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        .foot-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .foot-grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+        .foot-bottom-bar {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>

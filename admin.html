@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - AI Workflow Automation Platform</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <style>
+        :root {
+            --primary-cyan: #00F0FF;
+            --primary-purple: #8A2BE2;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --sidebar-width: 280px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(rgba(3, 7, 18, 0.75), rgba(3, 7, 18, 0.75)), url('./your-background-image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 99;
+            backdrop-filter: blur(4px);
+        }
+        .sidebar-overlay.mobile-open { display: block; }
+
+        .constant-sidebar {
+            width: var(--sidebar-width);
+            background: black;
+            border-right: 1px solid rgba(0, 240, 255, 0.2);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .sidebar-brand {
+            padding: 1.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        .sidebar-brand img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .sidebar-brand span {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-menu-scroller {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .sidebar-menu-scroller::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-menu-scroller::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .sidebar-group-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--primary-cyan);
+            margin: 1.2rem 0 0.6rem 0.8rem;
+            font-weight: 700;
+        }
+
+        .menu-section-node {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.85rem 1rem;
+            color: var(--text-muted);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .menu-section-node i {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .menu-section-node:hover {
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .menu-section-node:hover i {
+            color: var(--primary-cyan);
+        }
+
+        .menu-section-node.active-section {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(138, 43, 226, 0.15));
+            color: var(--text-main);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+        }
+
+        .menu-section-node.active-section i {
+            color: var(--primary-cyan);
+        }
+
+        .sidebar-footer {
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-system-kill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-system-kill:hover {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            border-color: transparent;
+            color: #070B14;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .workspace-canvas {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            max-width: calc(100vw - var(--sidebar-width));
+        }
+
+        .matrix-action-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 19, 33, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 16px;
+            padding: 1rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            gap: 1rem;
+        }
+
+        .left-control-cluster {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .mobile-menu-trigger {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: var(--primary-cyan);
+            font-size: 1.2rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-matrix-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: var(--text-main);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-matrix-action:hover {
+            border-color: var(--primary-cyan);
+            background: rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .identity-profile-cluster {
+            display: flex;
+            align-items: center;
+            text-align: right;
+        }
+
+        .identity-meta h4 {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .identity-meta p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .content-panel {
+            display: none;
+            animation: fadeInPanel 0.4s ease-in-out;
+        }
+
+        .content-panel.active-panel-frame {
+            display: block;
+        }
+
+        @keyframes fadeInPanel {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-headline {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .panel-headline span {
+            color: var(--primary-cyan);
+        }
+
+        .panel-description-box {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        .summary-quad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quad-card {
+            background: rgba(13, 19, 33, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quad-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-cyan);
+        }
+
+        .quad-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 240, 255, 0.15);
+            border-color: var(--primary-cyan);
+        }
+
+        .quad-card span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .quad-card h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .quad-card h2 span {
+            color: var(--primary-cyan);
+        }
+
+        /* Asymmetric Layout: Left Chart vs Right Dynamic Structured Cards & Controls */
+        .dashboard-asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: stretch;
+        }
+
+        .dashboard-asymmetric-grid.single-column {
+            grid-template-columns: 1fr;
+        }
+
+        .graph-display-card {
+            background: rgba(13, 19, 33, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        .graph-display-card h4 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .graph-display-card h4 i {
+            color: var(--primary-cyan);
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            margin-bottom: 1rem;
+        }
+
+        /* Right Side Complex UI Components (Tables, Metrics Matrix, Interactive Action Modules) */
+        .right-module-panel {
+            background: rgba(13, 19, 33, 0.85);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .right-module-panel h4 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .right-module-panel h4 i {
+            color: var(--primary-purple);
+        }
+
+        /* Structured Data Tables */
+        .matrix-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .matrix-data-table th, .matrix-data-table td {
+            padding: 0.75rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .matrix-data-table th {
+            color: var(--primary-cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.8px;
+        }
+
+        .matrix-data-table td {
+            color: var(--text-main);
+        }
+
+        .matrix-data-table tr:hover td {
+            background: rgba(0, 240, 255, 0.04);
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pill.active { background: rgba(0, 240, 255, 0.15); color: var(--primary-cyan); }
+        .status-pill.pending { background: rgba(138, 43, 226, 0.2); color: #d8b4fe; }
+
+        /* Action Console & Switch Matrix */
+        .action-console-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .console-action-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .console-action-btn:hover {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            transform: translateY(-2px);
+        }
+
+        .console-action-btn.solid-gradient {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            color: #070B14;
+            border: none;
+            font-weight: 700;
+        }
+
+        .console-action-btn.solid-gradient:hover {
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+            color: #070B14;
+        }
+
+        .module-subtext {
+            color: var(--text-muted);
+            font-size: 0.83rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-action-toolbar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-toolbar-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            padding: 0.65rem 1.2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-toolbar-action:hover {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--primary-cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-toolbar-action.cyan-solid {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            color: #070B14;
+            border: none;
+            font-weight: 700;
+        }
+
+        .btn-toolbar-action.cyan-solid:hover {
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+            color: #070B14;
+        }
+
+        @media(max-width: 1200px) {
+            .dashboard-asymmetric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 992px) {
+            .constant-sidebar {
+                transform: translateX(-100%);
+            }
+            .constant-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .workspace-canvas {
+                margin-left: 0;
+                padding: 1rem;
+                max-width: 100vw;
+            }
+            .mobile-menu-trigger {
+                display: inline-flex;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .matrix-action-header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem;
+                gap: 0.8rem;
+            }
+            .left-control-cluster {
+                justify-content: space-between;
+                width: 100%;
+            }
+            .identity-profile-cluster {
+                text-align: left;
+                border-top: 1px solid rgba(0, 240, 255, 0.15);
+                padding-top: 0.6rem;
+            }
+            .action-console-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarDrawer()"></div>
+
+    <!-- MAIN LEFT NAVIGATION SIDEBAR -->
+    <aside class="constant-sidebar" id="appSidebar">
+        <div class="sidebar-brand">
+            <a href="index.html">
+                <img src="./vi.jpeg" alt="Stackly Logo">
+            </a>
+            <span>Admin</span>
+        </div>
+
+        <div class="sidebar-menu-scroller">
+            <nav class="sidebar-menu-list">
+                <div class="sidebar-group-label">Core Automation</div>
+                <div class="menu-section-node active-section" onclick="toggleActiveView('overview', this)"><i class="fa-solid fa-gauge-high"></i><span>Automation Control</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('roster', this)"><i class="fa-solid fa-network-wired"></i><span>Neural Pipelines</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('shifts', this)"><i class="fa-solid fa-microchip"></i><span>Model Deployments</span></div>
+
+                <div class="sidebar-group-label">Workflow Engine</div>
+                <div class="menu-section-node" onclick="toggleActiveView('events', this)"><i class="fa-solid fa-robot"></i><span>Autonomous Agents</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('impact', this)"><i class="fa-solid fa-chart-line"></i><span>Telemetry Metrics</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('resources', this)"><i class="fa-solid fa-database"></i><span>Data Vector Vaults</span></div>
+
+                <div class="sidebar-group-label">System Security</div>
+                <div class="menu-section-node" onclick="toggleActiveView('broadcast', this)"><i class="fa-solid fa-bullhorn"></i><span>System Broadcasts</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('training', this)"><i class="fa-solid fa-graduation-cap"></i><span>AI Training Matrix</span></div>
+                <div class="menu-section-node" onclick="toggleActiveView('reports', this)"><i class="fa-solid fa-shield-halved"></i><span>Security Audits</span></div>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+        <a href="index.html" onclick="flushStateStorage()" class="btn-system-kill">
+                <i class="fa-solid fa-power-off"></i><span>End Session</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENT DISPLAY LAYER -->
+    <main class="workspace-canvas">
+        <header class="matrix-action-header">
+            <div class="left-control-cluster">
+                <button class="mobile-menu-trigger" onclick="openSidebarDrawer()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="./404.html" class="btn-matrix-action"><i class="fa-solid fa-code"></i> Developer Terminal</a>
+            </div>
+            
+            <div class="identity-profile-cluster">
+                <div class="identity-meta">
+                    <h4 id="userProfileDisplayName">Lead Architect</h4>
+                    <p id="userProfileDisplayEmail">admin@stackly.io</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- PANEL 1: AUTOMATION CONTROL -->
+        <div id="view-overview" class="content-panel active-panel-frame">
+            <h2 class="panel-headline">Automation <span>Control</span></h2>
+            <div class="panel-description-box">
+                Advanced performance graphs paired with real-time database registers, pipeline allocation tables, and modular console actions.
+            </div>
+
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Active Workflow Nodes</span><h2>1,480</h2></div>
+                <div class="quad-card"><span>Processed Packets</span><h2>6,240<span> GB</span></h2></div>
+                <div class="quad-card"><span>Pipeline Uptime</span><h2>96.5<span>%</span></h2></div>
+            </div>
+
+            <div class="dashboard-asymmetric-grid">
+                <!-- Left Chart -->
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-chart-line"></i> Dynamic Throughput Trajectory</h4>
+                    <div class="chart-wrapper"><canvas id="volOverviewAreaChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-plus"></i> Deploy Pipeline</a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Structured Data Table & Control Console -->
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-table-cells"></i> Active Cluster Matrix</h4>
+                        <p class="module-subtext">Live synchronization registry showing active endpoints, processing weights, and status parameters.</p>
+                        
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint ID</th>
+                                    <th>Region</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Node-Alpha-09</td>
+                                    <td>US-East-1</td>
+                                    <td><span class="status-pill active">Optimal</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Node-Beta-14</td>
+                                    <td>EU-Central</td>
+                                    <td><span class="status-pill active">Synced</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Node-Gamma-02</td>
+                                    <td>AP-South-1</td>
+                                    <td><span class="status-pill pending">Standby</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-rotate"></i> Sync Nodes</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-terminal"></i> CLI Debug</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 2: NEURAL PIPELINES -->
+        <div id="view-roster" class="content-panel">
+            <h2 class="panel-headline">Neural <span>Pipelines</span></h2>
+            <div class="panel-description-box">
+                Multi-metric comparison graphs alongside pipeline allocation tables and quick management toggles.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Total Pipelines</span><h2>4,850</h2></div>
+                <div class="quad-card"><span>Verified Nodes</span><h2>3,920</h2></div>
+                <div class="quad-card"><span>Efficiency Rating</span><h2>89.2<span>%</span></h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-chart-column"></i> Pipeline Growth Velocity</h4>
+                    <div class="chart-wrapper"><canvas id="rosterBarChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-network-wired"></i> Initialize Pipeline</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-list-check"></i> Allocation Registry</h4>
+                        <p class="module-subtext">Real-time resource distribution across active neural layers.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Pipeline ID</th>
+                                    <th>Load</th>
+                                    <th>State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PL-Core-88</td>
+                                    <td>78%</td>
+                                    <td><span class="status-pill active">Running</span></td>
+                                </tr>
+                                <tr>
+                                    <td>PL-Ext-12</td>
+                                    <td>42%</td>
+                                    <td><span class="status-pill active">Running</span></td>
+                                </tr>
+                                <tr>
+                                    <td>PL-Batch-04</td>
+                                    <td>15%</td>
+                                    <td><span class="status-pill pending">Queued</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-sliders"></i> Adjust Weights</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-download"></i> Dump Schema</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 3: MODEL DEPLOYMENTS -->
+        <div id="view-shifts" class="content-panel">
+            <h2 class="panel-headline">Model <span>Deployments</span></h2>
+            <div class="panel-description-box">
+                Compute capacity tracking paired with hardware node inventories and execution controllers.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Available GPU Nodes</span><h2>24 Units</h2></div>
+                <div class="quad-card"><span>Cluster Load</span><h2>94.1<span>%</span></h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-microchip"></i> Node Latency Fluctuations</h4>
+                    <div class="chart-wrapper"><canvas id="shiftsLineChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-plus"></i> Add Compute Node</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-server"></i> Hardware Stack Log</h4>
+                        <p class="module-subtext">Active telemetry and thermal parameters for inference hardware units.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hardware ID</th>
+                                    <th>Temp</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>H100-Cluster-A</td>
+                                    <td>64°C</td>
+                                    <td><span class="status-pill active">98%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>A100-Cluster-B</td>
+                                    <td>58°C</td>
+                                    <td><span class="status-pill active">85%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-power-off"></i> Power Cycle</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-gauge"></i> Benchmark</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 4: AUTONOMOUS AGENTS -->
+        <div id="view-events" class="content-panel">
+            <h2 class="panel-headline">Autonomous <span>Agents</span></h2>
+            <div class="panel-description-box">
+                Agent task distribution charts alongside active thread logs and spawning consoles.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Active Agents</span><h2>18 Running</h2></div>
+                <div class="quad-card"><span>Task Success Rate</span><h2>88<span>%</span></h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-robot"></i> Agent Thread Allocation</h4>
+                    <div class="chart-wrapper"><canvas id="eventsBarChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-brain"></i> Spawn Agent</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-list-ul"></i> Agent Registry</h4>
+                        <p class="module-subtext">Active background worker threads and execution priorities.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Agent Name</th>
+                                    <th>Task Type</th>
+                                    <th>State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Worker-Clean-01</td>
+                                    <td>Sanitization</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Worker-Route-04</td>
+                                    <td>Query Routing</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-pause"></i> Suspend All</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-play"></i> Resume All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 5: TELEMETRY METRICS -->
+        <div id="view-impact" class="content-panel">
+            <h2 class="panel-headline">Telemetry <span>Metrics</span></h2>
+            <div class="panel-description-box">
+                Multi-dimensional performance radar charts paired with system health indexes and diagnostic logs.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Total Requests</span><h2>12,500+</h2></div>
+                <div class="quad-card"><span>Performance Index</span><h2>9.8 / 10</h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-chart-line"></i> Performance Vector Radar</h4>
+                    <div class="chart-wrapper"><canvas id="impactRadarChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-file-pdf"></i> Export Report</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-stethoscope"></i> Diagnostic Registry</h4>
+                        <p class="module-subtext">Real-time checklist of critical system health metrics.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Memory Latency</td>
+                                    <td>1.2ms</td>
+                                    <td><span class="status-pill active">Optimal</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Packet Loss</td>
+                                    <td>0.01%</td>
+                                    <td><span class="status-pill active">Secure</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-stethoscope"></i> Run Diagnostics</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-trash-can"></i> Clear Cache</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 6: DATA VECTOR VAULTS -->
+        <div id="view-resources" class="content-panel">
+            <h2 class="panel-headline">Data Vector <span>Vaults</span></h2>
+            <div class="panel-description-box">
+                Storage polar distributions coupled with vault indexing tables and expansion controllers.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Vault Capacity</span><h2>92<span>%</span></h2></div>
+                <div class="quad-card"><span>Pending Queries</span><h2>14 Pending</h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-database"></i> Vector Storage Distribution</h4>
+                    <div class="chart-wrapper"><canvas id="resourcesPolarChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-plus"></i> Expand Vault</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-hard-drive"></i> Vault Indexing Log</h4>
+                        <p class="module-subtext">Embedding index status and synchronization health across databases.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Vault ID</th>
+                                    <th>Size</th>
+                                    <th>Index Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vault-Alpha</td>
+                                    <td>1.4 TB</td>
+                                    <td><span class="status-pill active">Indexed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Vault-Beta</td>
+                                    <td>850 GB</td>
+                                    <td><span class="status-pill pending">Re-indexing</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-rotate"></i> Re-index All</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-database"></i> Compact Vaults</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 7: SYSTEM BROADCASTS -->
+        <div id="view-broadcast" class="content-panel">
+            <h2 class="panel-headline">System <span>Broadcasts</span></h2>
+            <div class="panel-description-box">
+                Delivery volume charts paired with webhook channel logs and dispatch controllers.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Alerts Dispatched</span><h2>12,400</h2></div>
+                <div class="quad-card"><span>Success Rate</span><h2>99.8<span>%</span></h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-bullhorn"></i> Alert Channel Delivery Volumes</h4>
+                    <div class="chart-wrapper"><canvas id="broadcastBarChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-paper-plane"></i> Broadcast Message</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-satellite-dish"></i> Webhook Channel Log</h4>
+                        <p class="module-subtext">Active webhook dispatch channels and response statuses.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Channel</th>
+                                    <th>Protocol</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Slack-Alerts</td>
+                                    <td>HTTPS / REST</td>
+                                    <td><span class="status-pill active">Connected</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Discord-Stream</td>
+                                    <td>WebSockets</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-bolt"></i> Test Webhooks</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-gear"></i> Configure</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 8: AI TRAINING MATRIX -->
+        <div id="view-training" class="content-panel">
+            <h2 class="panel-headline">AI Training <span>Matrix</span></h2>
+            <div class="panel-description-box">
+                Loss convergence curves alongside validation dataset tables and training management tools.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Epochs Completed</span><h2>3,100</h2></div>
+                <div class="quad-card"><span>Validation Accuracy</span><h2>95.2<span>%</span></h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-graduation-cap"></i> Model Training Loss Convergence</h4>
+                    <div class="chart-wrapper"><canvas id="trainingLineChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-book"></i> Import Dataset</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-list-check"></i> Checkpoint Registry</h4>
+                        <p class="module-subtext">Saved model weights and verification epoch history.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Checkpoint</th>
+                                    <th>Loss</th>
+                                    <th>Accuracy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Epoch-3000</td>
+                                    <td>0.21</td>
+                                    <td><span class="status-pill active">95.2%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Epoch-2500</td>
+                                    <td>0.38</td>
+                                    <td><span class="status-pill active">91.8%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-play"></i> Resume Training</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-floppy-disk"></i> Save Weights</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 9: SECURITY AUDITS -->
+        <div id="view-reports" class="content-panel">
+            <h2 class="panel-headline">Security <span>Audits</span></h2>
+            <div class="panel-description-box">
+                Compliance distribution charts paired with firewall audit logs and security controllers.
+            </div>
+            <div class="summary-quad-grid">
+                <div class="quad-card"><span>Security Status</span><h2>Verified</h2></div>
+                <div class="quad-card"><span>Unresolved Flags</span><h2>0 Items</h2></div>
+            </div>
+            <div class="dashboard-asymmetric-grid">
+                <div class="graph-display-card">
+                    <h4><i class="fa-solid fa-shield-halved"></i> Firewall Checkpoint Verification</h4>
+                    <div class="chart-wrapper"><canvas id="compliancePieChart"></canvas></div>
+                    <div class="section-action-toolbar">
+                        <a href="./404.html" class="btn-toolbar-action cyan-solid"><i class="fa-solid fa-download"></i> Download Audit Record</a>
+                    </div>
+                </div>
+                <div class="right-module-panel">
+                    <div>
+                        <h4><i class="fa-solid fa-lock"></i> Access Control Ledger</h4>
+                        <p class="module-subtext">Recent token validations and administrative authentication records.</p>
+                        <table class="matrix-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Token ID</th>
+                                    <th>Scope</th>
+                                    <th>Validity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tok-Admin-99</td>
+                                    <td>Full Access</td>
+                                    <td><span class="status-pill active">Secure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Tok-Worker-04</td>
+                                    <td>Read Only</td>
+                                    <td><span class="status-pill active">Secure</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-console-grid">
+                        <a href="./404.html" class="console-action-btn solid-gradient"><i class="fa-solid fa-key"></i> Rotate Tokens</a>
+                        <a href="./404.html" class="console-action-btn"><i class="fa-solid fa-shield-cat"></i> Audit Scan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script Controllers for Interactivity & Updated Charts -->
+    <script>
+        const primaryCyan = '#00F0FF';
+        const primaryPurple = '#8A2BE2';
+        const textMain = '#FFFFFF';
+        const textMuted = '#94A3B8';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUserName = localStorage.getItem('currentUser') || "Lead Architect";
+            const currentUserEmail = localStorage.getItem('currentUserEmail') || "admin@stackly.io";
+
+            document.getElementById('userProfileDisplayName').innerText = currentUserName;
+            document.getElementById('userProfileDisplayEmail').innerText = currentUserEmail;
+
+            triggerChartEngines();
+        });
+
+        function openSidebarDrawer() {
+            document.getElementById('appSidebar').classList.add('mobile-open');
+            document.getElementById('sidebarOverlay').classList.add('mobile-open');
+        }
+
+        function closeSidebarDrawer() {
+            document.getElementById('appSidebar').classList.remove('mobile-open');
+            document.getElementById('sidebarOverlay').classList.remove('mobile-open');
+        }
+
+        function toggleActiveView(panelIdentity, elementInstance) {
+            document.querySelectorAll('.content-panel').forEach(view => view.classList.remove('active-panel-frame'));
+            document.querySelectorAll('.menu-section-node').forEach(node => node.classList.remove('active-section'));
+
+            document.getElementById(`view-${panelIdentity}`).classList.add('active-panel-frame');
+            elementInstance.classList.add('active-section');
+            
+            closeSidebarDrawer();
+        }
+
+        function flushStateStorage() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('currentUserEmail');
+        }
+
+        function triggerChartEngines() {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: textMuted } } },
+                scales: {
+                    x: { grid: { color: 'rgba(0, 240, 255, 0.08)' }, ticks: { color: textMuted } },
+                    y: { grid: { color: 'rgba(0, 240, 255, 0.08)' }, ticks: { color: textMuted } }
+                }
+            };
+
+            // 1. Overview Area Chart
+            new Chart(document.getElementById('volOverviewAreaChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{ label: 'Throughput Volume', data: [850, 920, 1100, 1350, 1480, 1200, 950], borderColor: primaryCyan, backgroundColor: 'rgba(0,240,255,0.15)', tension: 0.4, fill: true }]
+                },
+                options: chartOptions
+            });
+
+            // 2. Roster Bar Chart
+            new Chart(document.getElementById('rosterBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{ label: 'Pipeline Deployments', data: [320, 410, 550, 680, 790, 920], backgroundColor: primaryCyan, borderRadius: 6 }]
+                },
+                options: chartOptions
+            });
+
+            // 3. Shifts Line Chart
+            new Chart(document.getElementById('shiftsLineChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Node Alpha', 'Node Beta', 'Node Gamma', 'Node Delta'],
+                    datasets: [{ label: 'Latency (ms)', data: [12, 18, 15, 22], borderColor: primaryPurple, backgroundColor: 'rgba(138,43,226,0.1)', tension: 0.3, fill: true }]
+                },
+                options: chartOptions
+            });
+
+            // 4. Events Bar Chart
+            new Chart(document.getElementById('eventsBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Data Cleaner', 'Code Assistant', 'Query Router', 'Summarizer', 'Workflow Bot'],
+                    datasets: [{ label: 'Active Threads', data: [450, 320, 600, 380, 290], backgroundColor: primaryCyan, borderRadius: 6 }]
+                },
+                options: chartOptions
+            });
+
+            // 5. Impact Radar Chart
+            new Chart(document.getElementById('impactRadarChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['Throughput', 'Latency', 'Accuracy', 'Security', 'Uptime'],
+                    datasets: [{ label: 'Performance Metric', data: [96, 94, 98, 99, 92], borderColor: primaryCyan, backgroundColor: 'rgba(0,240,255,0.2)' }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textMuted } } } }
+            });
+
+            // 6. Resources Polar Chart
+            new Chart(document.getElementById('resourcesPolarChart'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['Vault A', 'Vault B', 'Vault C', 'Vault D'],
+                    datasets: [{ data: [85, 75, 90, 60], backgroundColor: ['rgba(0,240,255,0.7)', 'rgba(138,43,226,0.7)', 'rgba(11,19,43,0.7)', 'rgba(26,34,56,0.7)'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textMuted } } } }
+            });
+
+            // 7. Broadcast Bar Chart
+            new Chart(document.getElementById('broadcastBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Webhooks', 'Push Notifications', 'API Events', 'System Logs'],
+                    datasets: [{ label: 'Dispatch Volume', data: [5400, 4200, 2100, 700], backgroundColor: primaryPurple, borderRadius: 6 }]
+                },
+                options: chartOptions
+            });
+
+            // 8. Training Line Chart
+            new Chart(document.getElementById('trainingLineChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Epoch 1', 'Epoch 2', 'Epoch 3', 'Epoch 4', 'Epoch 5'],
+                    datasets: [{ label: 'Loss Value', data: [1.2, 0.9, 0.6, 0.4, 0.2], borderColor: primaryCyan, tension: 0.3, fill: false }]
+                },
+                options: chartOptions
+            });
+
+            // 9. Compliance Doughnut Chart
+            new Chart(document.getElementById('compliancePieChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['OAuth Security', 'Token Rotation', 'Firewall Rules', 'Access Control'],
+                    datasets: [{ data: [40, 30, 20, 10], backgroundColor: [primaryCyan, primaryPurple, '#1a2238', '#0b132b'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textMuted } } } }
+            });
+        }
+    </script>
+</body>
+</html>
